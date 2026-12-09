@@ -1,6 +1,10 @@
 digraph genesis {
   rankdir=LR;
   node [shape=box,fontname="system-ui"];
-
+  "file:backend/app/__init__.py" [label="backend/app/__init__.py",class="file"];
+  "file:backend/app/config.py" [label="backend/app/config.py",class="file"];
+  "file:backend/app/main.py" [label="backend/app/main.py",class="file"];
+  "file:backend/tests/conftest.py" [label="backend/tests/conftest.py",class="file"];
+  "file:backend/tests/unit/test_config.py" [label="backend/tests/unit/test_config.py",class="file"];
 
 }

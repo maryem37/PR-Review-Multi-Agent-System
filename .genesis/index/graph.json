@@ -1,16 +1,69 @@
 {
   "schemaVersion": 2,
   "project": "ai_prev",
-  "revision": null,
-  "sourceHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "revision": "d85efae49ac529b750567558f1c2c097f4b5c427",
+  "sourceHash": "df8db487f5e89c26f8db9c25730d074cf67d7d12002614ca3646d58777c5a66d",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
     "confidenceScale": "0..1"
   },
-  "nodes": [],
+  "nodes": [
+    {
+      "id": "file:backend/app/__init__.py",
+      "type": "file",
+      "label": "backend/app/__init__.py",
+      "path": "backend/app/__init__.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "1d50ab366448e4d3edff521f0ff927ba529c348e82f12856305a130cd175f457"
+    },
+    {
+      "id": "file:backend/app/config.py",
+      "type": "file",
+      "label": "backend/app/config.py",
+      "path": "backend/app/config.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "658b4fb8c776b4609325522e473cf6e4df5f43fd22c8a7710163d499e4723b63"
+    },
+    {
+      "id": "file:backend/app/main.py",
+      "type": "file",
+      "label": "backend/app/main.py",
+      "path": "backend/app/main.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "90d61f0057b93a6d5058ac4d1f38e45a15fa4d6012f1f1ad9133de6f2ddbef7f"
+    },
+    {
+      "id": "file:backend/tests/conftest.py",
+      "type": "file",
+      "label": "backend/tests/conftest.py",
+      "path": "backend/tests/conftest.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "f690148cedeecbceb4a5b404a36d489cc9eafeb4af0187c3beb311937fbf246a"
+    },
+    {
+      "id": "file:backend/tests/unit/test_config.py",
+      "type": "file",
+      "label": "backend/tests/unit/test_config.py",
+      "path": "backend/tests/unit/test_config.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "0437bb6701636fe0bb00590c5d7e975c651c9623fb7e668a8371f8084a946a04"
+    }
+  ],
   "edges": [],
-  "warnings": [],
+  "warnings": [
+    "Python AST unavailable: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
+  ],
   "stats": {
     "unresolvedCalls": 0
   }

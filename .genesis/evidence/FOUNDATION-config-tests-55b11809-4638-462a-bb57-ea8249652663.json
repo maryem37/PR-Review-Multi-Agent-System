@@ -1,0 +1,30 @@
+{
+  "task": "FOUNDATION",
+  "gate": "config-tests",
+  "kind": "command",
+  "attempt": "55b11809-4638-462a-bb57-ea8249652663",
+  "command": "python -m pytest backend/tests/unit/test_config.py",
+  "started_at": "2026-12-09T00:52:18.271Z",
+  "observed_at": "2026-12-09T00:52:23.400Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0\r\nrootdir: D:\\ai_prev\r\nconfigfile: pyproject.toml\r\nplugins: anyio-4.14.1, deepeval-4.3.2, langsmith-0.10.1, asyncio-1.4.1.post1, repeat-0.9.4, rerunfailures-16.7, xdist-3.8.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 3 items\r\n\r\nbackend\\tests\\unit\\test_config.py ...                                    [100%]Running teardown with pytest sessionfinish...\r\n\r\n\r\n============================== 3 passed in 0.03s ==============================\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "d85efae49ac529b750567558f1c2c097f4b5c427",
+    "dirty": true
+  },
+  "source_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e",
+  "before_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e",
+  "config_hash": "c75a17d87bff46e4ef513225526cd4eb86ea0282fc75b0099f39f487ee1f5714",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "9d91312ecfd0c243c44bf36c5991cb976b76bef1ec6ca0bd7e7196f5500574ac"
+}

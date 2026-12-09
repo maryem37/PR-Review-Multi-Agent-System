@@ -1,0 +1,9 @@
+# Compatibility configuration for Railway Config as Code.
+[build]
+buildCommand = "python -m pip install ."
+
+[deploy]
+startCommand = "sh -c 'exec uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-8000}'"
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
