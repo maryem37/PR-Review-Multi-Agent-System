@@ -1,0 +1,30 @@
+{
+  "task": "FOUNDATION",
+  "gate": "config-tests",
+  "kind": "command",
+  "attempt": "1c08c9dd-ddb3-4df5-a0c7-bb27d1aaaf3d",
+  "command": "python -m pytest backend/tests/unit/test_config.py",
+  "started_at": "2026-12-09T00:46:56.833Z",
+  "observed_at": "2026-12-09T00:47:02.812Z",
+  "exit_code": 4,
+  "signal": null,
+  "stdout": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0\r\nrootdir: D:\\ai_prev\r\nplugins: anyio-4.14.1, deepeval-4.3.2, langsmith-0.10.1, asyncio-1.4.1.post1, repeat-0.9.4, rerunfailures-16.7, xdist-3.8.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 0 items\r\nRunning teardown with pytest sessionfinish...\r\n\r\n============================ no tests ran in 0.02s ============================\r\n",
+  "stderr": "ERROR: file or directory not found: backend/tests/unit/test_config.py\r\n\r\n",
+  "failure": "command-failed",
+  "receipt": null,
+  "revision": {
+    "commit": "d85efae49ac529b750567558f1c2c097f4b5c427",
+    "dirty": true
+  },
+  "source_hash": "e7554da005f48f91e55f811a9bce3b0994895e4d91182288f908ff8ab72665e5",
+  "before_hash": "e7554da005f48f91e55f811a9bce3b0994895e4d91182288f908ff8ab72665e5",
+  "config_hash": "c75a17d87bff46e4ef513225526cd4eb86ea0282fc75b0099f39f487ee1f5714",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "21e004da160f3e3f6ef3be08e874f87bdae7af792d17fa33fe0ce6ffad6f7e0d"
+}

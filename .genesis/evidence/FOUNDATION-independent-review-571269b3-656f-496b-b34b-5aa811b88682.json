@@ -1,0 +1,13 @@
+{
+  "task": "FOUNDATION",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "571269b3-656f-496b-b34b-5aa811b88682",
+  "human": "mariem",
+  "reason": "Code examiné : secrets hors repr et résumé public, tests pertinents, aucun secret suivi par git",
+  "observed_at": "2026-12-09T10:49:12.656Z",
+  "source_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e",
+  "config_hash": "c75a17d87bff46e4ef513225526cd4eb86ea0282fc75b0099f39f487ee1f5714",
+  "reviewed_proofs": "955e7ea497aca3b5d354bd802de63eac9b899888e7f11f7d737440de663efb75",
+  "hash": "6c6e520462c4c660187ecf9e1fb50491f945e35737f7b1a98a2985e3e3d4bd14"
+}
