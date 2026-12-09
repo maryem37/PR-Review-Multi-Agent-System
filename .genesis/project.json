@@ -1,0 +1,608 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "ai_prev",
+    "mode": "init",
+    "profile": "prototype",
+    "objective": "Construire un agent IA de revue de pull requests GitHub. Déclencheur : webhook GitHub à l’ouverture ou mise à jour d’une PR, signature HMAC vérifiée, clé d’idempotence, puis mise en file Redis + ARQ. Orchestration : LangGraph, quatre agents spécialistes en parallèle (security, quality, tests, docs), puis agrégateur qui fusionne, déduplique et calcule une confiance globale. Sortie : revue structurée postée sur la PR, chaque finding avec agent_type, severity, category, file/line, confidence et rationale. Mémoire : RAG hybride vectoriel et full-text dans Tiger Cloud (Postgres, pgvector/pgvectorscale, TimescaleDB). Observabilité : table hypertable agent_events pour traces, audit et coûts. Human-in-the-loop : confiance faible ou finding CRITICAL vers file d’approbation humaine. Stack : FastAPI, Redis/ARQ, LangGraph, Next.js minimal, Railway. Contraintes : MVP gratuit ou peu coûteux (Upstash Redis, crédits Tiger Cloud), frontend très simple. Hors périmètre : multi-tenant, scaling à 10 000 PR/min. Critères de réussite : un webhook signé déclenche une revue postée sur une PR de test, les événements apparaissent dans agent_events, et une revue peu confiante arrive dans la file humaine.",
+    "constraints": [],
+    "non_goals": [],
+    "trust_boundary": "local repository",
+    "created_at": "2026-12-08T23:21:31.617Z",
+    "updated_at": "2026-12-09T00:27:16.590Z"
+  },
+  "policy": {
+    "ponytail": "full",
+    "autonomy": "human-in-the-loop",
+    "learned_rule_promotion": "human-required",
+    "cleanup": "propose-only",
+    "traces": {
+      "storage": "local",
+      "commit_raw": false,
+      "redact_secrets": true
+    }
+  },
+  "lifecycle": {
+    "phase": "specification",
+    "status": "active",
+    "active_task": "SPEC-1",
+    "blocker": null,
+    "next_action": "Ask the human to review SPEC.md, then record explicit specification approval."
+  },
+  "commands": {},
+  "workflow": {
+    "type": "new-product",
+    "started_at": "2026-12-08T23:21:31.655Z",
+    "spec_check": {
+      "at": "2026-12-09T00:27:16.589Z",
+      "source_hash": "a4566cf823ffbdd123b57a0b191eb4326b49b50181481b335a91df046cbd896d",
+      "requirements": [
+        "AC-1",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "FR-1",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "NFR-1",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6",
+        "NFR-7",
+        "NFR-8"
+      ]
+    },
+    "plan_check": {
+      "at": "2026-12-09T00:20:20.309Z",
+      "source_hash": "dd9dc7b6b9a044712d1f803854785fc2e730284e6d6a74e8b6fd249f3f43c6ac"
+    },
+    "plan_approval": null
+  },
+  "artifacts": [
+    {
+      "id": "SPEC-1",
+      "type": "specification",
+      "path": "SPEC.md",
+      "status": "checked",
+      "requirements": [
+        "AC-1",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "AC-13",
+        "AC-2",
+        "AC-3",
+        "AC-4",
+        "AC-5",
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "FR-1",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "NFR-1",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6",
+        "NFR-7",
+        "NFR-8"
+      ],
+      "source_hash": "a4566cf823ffbdd123b57a0b191eb4326b49b50181481b335a91df046cbd896d",
+      "approval": null
+    }
+  ],
+  "assumptions": [],
+  "invariants": [],
+  "decisions": [
+    {
+      "id": "DECISION-3d2c267c",
+      "title": "MVP scope and selected stack",
+      "text": "Build a single-tenant MVP that reviews GitHub pull requests after HMAC-verified, idempotent webhooks. Use FastAPI, Redis/ARQ, LangGraph with four parallel specialists and an aggregator, Tiger Cloud Postgres with hybrid retrieval, agent_events for audit and cost events, a minimal Next.js dashboard, and Railway. Route low-confidence reviews and CRITICAL findings to human approval. Exclude multi-tenancy and 10000 PR/min scaling. Keep provider spend low.",
+      "status": "superseded",
+      "source": "User project objective, 2026-12-09",
+      "recorded_at": "2026-12-08T23:25:35.384Z",
+      "paths": [],
+      "tags": [],
+      "superseded_by": "DECISION-bdf4f06b"
+    },
+    {
+      "id": "DECISION-bdf4f06b",
+      "title": "Decisions MVP revue PR",
+      "text": "Sortie GitHub : revue avec commentaires par ligne et resume. Confiance globale strictement inferieure a 0.6 : approbation humaine ; seuil fixe, non configurable dans le dashboard. Integration via GitHub App sur un seul depot de test. Dashboard avec actions approuver et rejeter. Budget total : 0 a 10 USD par mois. Traces agent_events conservees 30 jours. Limite de diff : 2000 lignes ; langages prioritaires : Python et TypeScript. Ces choix remplacent le perimetre MVP precedemment enregistre.",
+      "status": "accepted",
+      "source": "Clarifications utilisateur, 2026-12-09",
+      "recorded_at": "2026-12-09T00:12:47.336Z",
+      "paths": [],
+      "tags": [],
+      "supersedes": "DECISION-3d2c267c"
+    }
+  ],
+  "knowledge": [],
+  "tasks": [
+    {
+      "id": "SPEC-1",
+      "outcome": "Produce an approved, implementation-ready product specification",
+      "state": "active",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "SPEC.md"
+      ],
+      "dependencies": [],
+      "requirements": [],
+      "gates": [
+        {
+          "id": "independent-review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null,
+          "kind": "review"
+        }
+      ],
+      "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-08T23:21:31.655Z",
+      "updated_at": "2026-12-09T00:27:16.590Z"
+    },
+    {
+      "id": "FOUNDATION",
+      "outcome": "Set up minimal FastAPI and Next.js configuration, environment-only secrets, Railway settings, and test tooling",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "pyproject.toml",
+        "backend/app/config.py",
+        "backend/tests/unit/test_config.py",
+        "frontend/package.json",
+        "railway.toml"
+      ],
+      "dependencies": [],
+      "requirements": [
+        "NFR-2",
+        "NFR-3"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [
+        {
+          "id": "safe-app-configuration",
+          "actor": "Maintainer",
+          "scope": "single test repository",
+          "environment": "local automated checks",
+          "duration": "one clean setup and test run",
+          "observable": "configuration loads secrets from environment and tests verify secrets are absent from logs",
+          "gate": "config-tests"
+        }
+      ],
+      "gates": [
+        {
+          "id": "config-tests",
+          "kind": "command",
+          "command": "python -m pytest backend/tests/unit/test_config.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-09T00:20:12.492Z",
+      "updated_at": "2026-12-09T00:20:12.493Z"
+    },
+    {
+      "id": "WEBHOOK",
+      "outcome": "Accept signed GitHub pull request events exactly once and enqueue them for asynchronous review",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "backend/app/webhooks.py",
+        "backend/app/queue.py",
+        "backend/tests/unit/test_webhooks.py",
+        "backend/tests/unit/test_idempotency.py"
+      ],
+      "dependencies": [
+        "FOUNDATION"
+      ],
+      "requirements": [
+        "FR-1",
+        "FR-2",
+        "FR-3",
+        "FR-4",
+        "NFR-1",
+        "AC-2",
+        "AC-3"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [
+        {
+          "id": "signed-webhook-and-redelivery",
+          "actor": "GitHub App",
+          "scope": "one test repository and one pull request",
+          "environment": "local automated tests with a test HMAC secret and Redis test service",
+          "duration": "one delivery plus one redelivery",
+          "observable": "invalid signatures enqueue nothing and a repeated delivery creates only one job",
+          "gate": "webhook-tests"
+        }
+      ],
+      "gates": [
+        {
+          "id": "webhook-tests",
+          "kind": "command",
+          "command": "python -m pytest backend/tests/unit/test_webhooks.py backend/tests/unit/test_idempotency.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-09T00:20:12.708Z",
+      "updated_at": "2026-12-09T00:20:12.708Z"
+    },
+    {
+      "id": "REVIEW",
+      "outcome": "Run four specialist reviewers in parallel and return deduplicated, confidence-scored findings within the supported diff and language limits",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "backend/app/review/",
+        "backend/tests/unit/test_review_graph.py",
+        "backend/tests/unit/test_aggregator.py"
+      ],
+      "dependencies": [
+        "FOUNDATION"
+      ],
+      "requirements": [
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "AC-4",
+        "AC-5",
+        "AC-9"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [
+        {
+          "id": "parallel-specialists-and-aggregation",
+          "actor": "Maintainer",
+          "scope": "Python or TypeScript pull request diff up to 2000 lines",
+          "environment": "automated tests with mocked model responses",
+          "duration": "one review graph run",
+          "observable": "security, quality, tests, and docs findings are aggregated, deduplicated, and carry the required schema and confidence",
+          "gate": "review-tests"
+        },
+        {
+          "id": "diff-limit",
+          "actor": "Maintainer",
+          "scope": "Python and TypeScript diffs at and above the 2000-line limit",
+          "environment": "automated tests",
+          "duration": "one input validation run",
+          "observable": "a 2000-line diff is accepted and a larger diff is rejected before partial review",
+          "gate": "review-tests"
+        }
+      ],
+      "gates": [
+        {
+          "id": "review-tests",
+          "kind": "command",
+          "command": "python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-09T00:20:12.914Z",
+      "updated_at": "2026-12-09T00:20:12.915Z"
+    },
+    {
+      "id": "MEMORY-AUDIT",
+      "outcome": "Persist hybrid code retrieval, review events, audit links, and cost records with 30-day trace retention",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "backend/app/memory/",
+        "backend/app/events/",
+        "backend/migrations/",
+        "backend/tests/integration/test_memory_events.py"
+      ],
+      "dependencies": [
+        "FOUNDATION"
+      ],
+      "requirements": [
+        "FR-9",
+        "FR-10",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6",
+        "AC-6",
+        "AC-10"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [
+        {
+          "id": "hybrid-retrieval-and-event-retention",
+          "actor": "Review worker",
+          "scope": "one review, its source pull request, findings, and cost events",
+          "environment": "Tiger Cloud test database",
+          "duration": "one retrieval run and one simulated 31-day retention window",
+          "observable": "hybrid retrieval works, event rows preserve links, and traces older than 30 days are removed",
+          "gate": "memory-tests"
+        },
+        {
+          "id": "monthly-cost-limit",
+          "actor": "Maintainer",
+          "scope": "MVP usage records for one simulated month",
+          "environment": "cost-accounting tests with synthetic provider usage",
+          "duration": "one simulated monthly reporting period",
+          "observable": "recorded and projected recurring spend is at most 10 USD",
+          "gate": "memory-tests"
+        }
+      ],
+      "gates": [
+        {
+          "id": "memory-tests",
+          "kind": "command",
+          "command": "python -m pytest backend/tests/integration/test_memory_events.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-09T00:20:13.155Z",
+      "updated_at": "2026-12-09T00:20:13.156Z"
+    },
+    {
+      "id": "HUMAN-APPROVAL",
+      "outcome": "Route low-confidence or critical reviews into an auditable approval queue with approve and reject actions",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "backend/app/approvals.py",
+        "backend/tests/unit/test_approvals.py",
+        "frontend/app/approvals/",
+        "frontend/tests/approvals/"
+      ],
+      "dependencies": [
+        "REVIEW",
+        "MEMORY-AUDIT"
+      ],
+      "requirements": [
+        "FR-11",
+        "FR-12",
+        "NFR-5",
+        "AC-7",
+        "AC-8"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [
+        {
+          "id": "human-approval-actions",
+          "actor": "Human reviewer",
+          "scope": "one low-confidence or critical review in the dashboard queue",
+          "environment": "local app and automated tests",
+          "duration": "one approve or reject action",
+          "observable": "confidence below 0.6 or a CRITICAL finding is queued; the action is stored against the review and audit events",
+          "gate": "approval-tests"
+        }
+      ],
+      "gates": [
+        {
+          "id": "approval-tests",
+          "kind": "command",
+          "command": "python -m pytest backend/tests/unit/test_approvals.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-09T00:20:13.372Z",
+      "updated_at": "2026-12-09T00:20:13.373Z"
+    },
+    {
+      "id": "GITHUB-DELIVERY",
+      "outcome": "Install the GitHub App on one test repository and publish an inline review with a summary after a real pull request event",
+      "state": "queued",
+      "risk": "high",
+      "owner": null,
+      "scope": [
+        "backend/app/github_app.py",
+        "backend/app/publisher.py",
+        "backend/tests/integration/test_github_review.py",
+        "scripts/check_live_pr.py",
+        "README.md"
+      ],
+      "dependencies": [
+        "WEBHOOK",
+        "REVIEW",
+        "MEMORY-AUDIT",
+        "HUMAN-APPROVAL"
+      ],
+      "requirements": [
+        "FR-8",
+        "AC-1"
+      ],
+      "inputs": [],
+      "environment": [
+        "GITHUB_APP_ID",
+        "GITHUB_APP_PRIVATE_KEY",
+        "GITHUB_WEBHOOK_SECRET",
+        "GITHUB_TEST_REPOSITORY",
+        "TIGER_DATABASE_URL",
+        "REDIS_URL",
+        "MODEL_API_KEY"
+      ],
+      "scenarios": [
+        {
+          "id": "real-test-pull-request-review",
+          "actor": "Maintainer of the GitHub test repository",
+          "scope": "one pull request in the single installed test repository",
+          "environment": "deployed Railway MVP with GitHub App, Tiger Cloud, Redis, and model credentials configured",
+          "duration": "one pull request event through completion of its review",
+          "observable": "one signed event results in one GitHub review with a summary and line comments; review, audit, cost, and approval data are linked",
+          "gate": "live-pr"
+        }
+      ],
+      "gates": [
+        {
+          "id": "github-tests",
+          "kind": "command",
+          "command": "python -m pytest backend/tests/integration/test_github_review.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "live-pr",
+          "kind": "runtime",
+          "command": "python scripts/check_live_pr.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null,
+          "max_age": 300
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-09T00:20:13.575Z",
+      "updated_at": "2026-12-09T00:20:13.576Z"
+    }
+  ],
+  "learning_proposals": [],
+  "cleanup_proposals": [],
+  "controls": [],
+  "attempts": [],
+  "authorizations": [],
+  "experiments": [],
+  "incidents": [],
+  "discovery": null,
+  "checkpoint": {
+    "at": "2026-12-09T00:20:30.236Z",
+    "revision": {
+      "commit": null,
+      "dirty": null,
+      "source_hash": "34bc00d1a4da20ce7d2f1f735a0886eb9c7688c634edf4cf92439124333b5884"
+    },
+    "active_task": null,
+    "next_action": "Finish defining requirement-linked tasks, then run genesis plan check."
+  },
+  "legacy": null
+}
