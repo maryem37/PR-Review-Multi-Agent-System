@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: User at 2026-12-09T00:39:06.391Z
+- plan approval: User at 2026-12-09T16:11:51.766Z
 
 ## Tasks
 
@@ -16,21 +16,21 @@
 - gates: config-tests: python -m pytest backend/tests/unit/test_config.py, independent-review: pass
 - next: Run the task pre-flight.
 
-### WEBHOOK — Accept signed GitHub pull request events exactly once and enqueue them for asynchronous review
+### WEBHOOK — Mount the signed GitHub pull request webhook in FastAPI, deduplicate each delivery, and enqueue it through ARQ. Add only arq (runtime worker), fakeredis (fake Redis tests), and httpx (in-process FastAPI ASGI tests) to pyproject.toml; no direct redis dependency.
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-1, FR-2, FR-3, FR-4, NFR-1, AC-2, AC-3
-- scope: backend/app/webhooks.py, backend/app/queue.py, backend/tests/unit/test_webhooks.py, backend/tests/unit/test_idempotency.py, backend/app/worker.py
-- gates: webhook-tests: python -m pytest backend/tests/unit/test_webhooks.py backend/tests/unit/test_idempotency.py, independent-review: pending
-- next: Run the task pre-flight.
+- scope: backend/app/webhooks.py, backend/app/queue.py, backend/tests/unit/test_webhooks.py, backend/tests/unit/test_idempotency.py, backend/app/worker.py, pyproject.toml, backend/app/main.py
+- gates: webhook-tests: python -m pytest backend/tests/unit/test_webhooks.py backend/tests/unit/test_idempotency.py, arq-import: python -c "import arq", independent-review: pass
+- next: User independent review of the diff and gate evidence; after approval, complete WEBHOOK and start only its declared dependent task.
 
 ### REVIEW — Run four specialist reviewers in parallel and return deduplicated, confidence-scored findings within the supported diff and language limits
 
-- state/risk: queued / high
+- state/risk: blocked / high
 - requirements: FR-5, FR-6, FR-7, AC-4, AC-5, AC-9, AC-12
 - scope: backend/app/review/, backend/tests/unit/test_review_graph.py, backend/tests/unit/test_aggregator.py, backend/tests/unit/test_severity.py
 - gates: review-tests: python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py, independent-review: pending
-- next: Run the task pre-flight.
+- next: Request user approval to reopen the plan, add pyproject.toml and the LangGraph runtime dependency/import gate to REVIEW, then rerun plan check and obtain plan approval before implementation.
 
 ### MEMORY-AUDIT — Run hybrid retrieval and integration tests against real Tiger Cloud; persist audit and cost events with 30-day trace and code-chunk retention.
 

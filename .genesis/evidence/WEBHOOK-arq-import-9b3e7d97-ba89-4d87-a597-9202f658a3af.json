@@ -1,0 +1,30 @@
+{
+  "task": "WEBHOOK",
+  "gate": "arq-import",
+  "kind": "command",
+  "attempt": "9b3e7d97-ba89-4d87-a597-9202f658a3af",
+  "command": "python -c \"import arq\"",
+  "started_at": "2026-12-09T17:08:09.595Z",
+  "observed_at": "2026-12-09T17:08:11.841Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "82babc2a1a5992c81ccdf365a524a513a75cc741",
+    "dirty": true
+  },
+  "source_hash": "4c40d3ce5c98274b7ecdccd738a6f1802f863d7447addc378cd65d6e08e76d2c",
+  "before_hash": "4c40d3ce5c98274b7ecdccd738a6f1802f863d7447addc378cd65d6e08e76d2c",
+  "config_hash": "978b21e63a8524f4eb4c1d6a1a1e80ca1f56f5b2475b52006fded4456bb9b538",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "919a3de0848b79483d7dd2b5f85493abef81901f474afe842ecacdc85902cef9"
+}

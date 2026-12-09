@@ -1,0 +1,13 @@
+{
+  "task": "WEBHOOK",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "d6da3f24-8ef8-49f9-a9c5-ee042d67a7d1",
+  "human": "User",
+  "reason": "User explicitly approved the independent review of WEBHOOK and instructed completion plus next dependent task.",
+  "observed_at": "2026-12-09T17:35:28.438Z",
+  "source_hash": "4c40d3ce5c98274b7ecdccd738a6f1802f863d7447addc378cd65d6e08e76d2c",
+  "config_hash": "978b21e63a8524f4eb4c1d6a1a1e80ca1f56f5b2475b52006fded4456bb9b538",
+  "reviewed_proofs": "0d195738085ae76fbe4d696aab175c71cec336d7633a4a9ef6abf9d5a5137104",
+  "hash": "9085b2d5f17e2dbee6902912e53c66a453f677844b47540f85b060e20530a19f"
+}

@@ -1,0 +1,30 @@
+{
+  "task": "WEBHOOK",
+  "gate": "webhook-tests",
+  "kind": "command",
+  "attempt": "07d83414-2e82-4aa4-a3fe-160de557d8b9",
+  "command": "python -m pytest backend/tests/unit/test_webhooks.py backend/tests/unit/test_idempotency.py",
+  "started_at": "2026-12-09T16:24:22.299Z",
+  "observed_at": "2026-12-09T16:24:26.927Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0\r\nrootdir: D:\\ai_prev\r\nconfigfile: pyproject.toml\r\ncollected 10 items\r\n\r\nbackend\\tests\\unit\\test_webhooks.py ........                             [ 80%]\r\nbackend\\tests\\unit\\test_idempotency.py ..                                [100%]\r\n\r\n============================= 10 passed in 2.55s ==============================\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "82babc2a1a5992c81ccdf365a524a513a75cc741",
+    "dirty": true
+  },
+  "source_hash": "4c40d3ce5c98274b7ecdccd738a6f1802f863d7447addc378cd65d6e08e76d2c",
+  "before_hash": "4c40d3ce5c98274b7ecdccd738a6f1802f863d7447addc378cd65d6e08e76d2c",
+  "config_hash": "978b21e63a8524f4eb4c1d6a1a1e80ca1f56f5b2475b52006fded4456bb9b538",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "47a4d2fbcb11cb6e4b657d19625c5189f5ecd8c6c315d524f1bdf34893836149"
+}
