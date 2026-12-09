@@ -4,11 +4,11 @@
 
 - objective: Construire un agent IA de revue de pull requests GitHub. Déclencheur : webhook GitHub à l’ouverture ou mise à jour d’une PR, signature HMAC vérifiée, clé d’idempotence, puis mise en file Redis + ARQ. Orchestration : LangGraph, quatre agents spécialistes en parallèle (security, quality, tests, docs), puis agrégateur qui fusionne, déduplique et calcule une confiance globale. Sortie : revue structurée postée sur la PR, chaque finding avec agent_type, severity, category, file/line, confidence et rationale. Mémoire : RAG hybride vectoriel et full-text dans Tiger Cloud (Postgres, pgvector/pgvectorscale, TimescaleDB). Observabilité : table hypertable agent_events pour traces, audit et coûts. Human-in-the-loop : confiance faible ou finding CRITICAL vers file d’approbation humaine. Stack : FastAPI, Redis/ARQ, LangGraph, Next.js minimal, Railway. Contraintes : MVP gratuit ou peu coûteux (Upstash Redis, crédits Tiger Cloud), frontend très simple. Hors périmètre : multi-tenant, scaling à 10 000 PR/min. Critères de réussite : un webhook signé déclenche une revue postée sur une PR de test, les événements apparaissent dans agent_events, et une revue peu confiante arrive dans la file humaine.
 - phase/status: build/active
-- active task: FOUNDATION — Set up minimal FastAPI and Next.js configuration, environment-only secrets, Railway settings, and test tooling
+- active task: WEBHOOK — Accept signed GitHub pull request events exactly once and enqueue them for asynchronous review
 - blocker: none
 - next action: Run the task pre-flight.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
-- gates: config-tests:pass, independent-review:pending
+- gates: webhook-tests:pending, independent-review:pending
 - recent failures: none
 
 ## Resume
@@ -19,8 +19,7 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: afdd5d8dff314609c73d3d833f5ceefefa5a66b3ca85445b0b0a1bf535b30d62. Use --since only after receiving that full packet; kickoff is not the packet.
-- KNOWLEDGE-dba53d13: Railway legacy config caveat
+Context fingerprint: fc9d1546e508969c0ace23c228fe33f0af43aa57c0a995a91a04f7adcca60d82. Use --since only after receiving that full packet; kickoff is not the packet.
 - DECISION-c42f17df: Latency severity and code chunk retention
 - DECISION-bdf4f06b: Decisions MVP revue PR
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.

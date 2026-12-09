@@ -10,15 +10,15 @@
 
 ### FOUNDATION — Set up minimal FastAPI and Next.js configuration, environment-only secrets, Railway settings, and test tooling
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: NFR-2, NFR-3
 - scope: pyproject.toml, backend/app/config.py, backend/tests/unit/test_config.py, frontend/package.json, railway.toml, backend/app/__init__.py, backend/app/main.py, backend/tests/conftest.py, .env.example
-- gates: config-tests: python -m pytest backend/tests/unit/test_config.py, independent-review: pending
+- gates: config-tests: python -m pytest backend/tests/unit/test_config.py, independent-review: pass
 - next: Run the task pre-flight.
 
 ### WEBHOOK — Accept signed GitHub pull request events exactly once and enqueue them for asynchronous review
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-1, FR-2, FR-3, FR-4, NFR-1, AC-2, AC-3
 - scope: backend/app/webhooks.py, backend/app/queue.py, backend/tests/unit/test_webhooks.py, backend/tests/unit/test_idempotency.py, backend/app/worker.py
 - gates: webhook-tests: python -m pytest backend/tests/unit/test_webhooks.py backend/tests/unit/test_idempotency.py, independent-review: pending

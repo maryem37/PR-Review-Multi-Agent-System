@@ -1,14 +1,24 @@
 {
   "schemaVersion": 2,
   "project": "ai_prev",
-  "revision": "d85efae49ac529b750567558f1c2c097f4b5c427",
-  "sourceHash": "df8db487f5e89c26f8db9c25730d074cf67d7d12002614ca3646d58777c5a66d",
+  "revision": "6822c05ae8fba9c962b9884af50352622e342793",
+  "sourceHash": "9a65d28f39698fb0c3c678960809f7c2d2af746763afc7dfba5f490965fc0255",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
     "confidenceScale": "0..1"
   },
   "nodes": [
+    {
+      "id": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "type": "file",
+      "label": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "language": "javascript",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "1eff2874b10f2dd4e3e4b568f85061e60c1cb13692397e469ad3c953601c1bcf"
+    },
     {
       "id": "file:backend/app/__init__.py",
       "type": "file",
@@ -58,13 +68,937 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "0437bb6701636fe0bb00590c5d7e975c651c9623fb7e668a8371f8084a946a04"
+    },
+    {
+      "id": "runtime:javascript:crypto",
+      "type": "runtime",
+      "label": "crypto",
+      "language": "javascript",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "bcebf8b78c52065d0c690b02c10bae42e93eaedd83cf0ff84ab2e88c5b696ee8"
+    },
+    {
+      "id": "runtime:javascript:fs",
+      "type": "runtime",
+      "label": "fs",
+      "language": "javascript",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "ce2a049758b0dbddfa6a0d8494e0984d628f657a4f878a68363051b6a88a7a66"
+    },
+    {
+      "id": "runtime:javascript:os",
+      "type": "runtime",
+      "label": "os",
+      "language": "javascript",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "e1ee9770965255b5fb95a16d76225c6a777834d75aff4e3f658fded143df319b"
+    },
+    {
+      "id": "runtime:javascript:path",
+      "type": "runtime",
+      "label": "path",
+      "language": "javascript",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "8e9e99a892940fe6824c66f1743a5359c95f727c8518cd02475056bed12dbba5"
+    },
+    {
+      "id": "runtime:javascript:url",
+      "type": "runtime",
+      "label": "url",
+      "language": "javascript",
+      "confidence": 0.85,
+      "extractor": "standard-library",
+      "contentHash": "9bdfc951f6a3e0da297fef7f4afa15303ef30783c01058103248b470fd2d7207"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentConfig",
+      "type": "symbol",
+      "kind": "function",
+      "name": "assessmentConfig",
+      "label": "assessmentConfig",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 152,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "bcab009c9dbf16b8c3bed1d67109332fa00d41638b7012786c48476838d1f06a"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentCoverageArgument",
+      "type": "symbol",
+      "kind": "function",
+      "name": "assessmentCoverageArgument",
+      "label": "assessmentCoverageArgument",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 185,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "f384bc014e22f3e456651ad9f69eccabe51cdbf5b298162a81222ba01b6a95f4"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentCoverageSourceArgument",
+      "type": "symbol",
+      "kind": "function",
+      "name": "assessmentCoverageSourceArgument",
+      "label": "assessmentCoverageSourceArgument",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 200,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "b6c4f01491b3c489331349647881cb1d7a224857aa58cf2e0fe4345e1f88be61"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentPrompt",
+      "type": "symbol",
+      "kind": "function",
+      "name": "assessmentPrompt",
+      "label": "assessmentPrompt",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 140,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "a8d1f1980dee9cc99af72abedf58a7c465c6b2dc56d004c7a044daf6c3adb3f4"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:commandText",
+      "type": "symbol",
+      "kind": "function",
+      "name": "commandText",
+      "label": "commandText",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 176,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "de1f1c05be76b3d50d9cabc702e51ad89341ba417584b8396aa273aae61791a9"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:decision",
+      "type": "symbol",
+      "kind": "function",
+      "name": "decision",
+      "label": "decision",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 40,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "b66a3b7d1c317e3bb99b75adb6ddebedaf46c4ace4ccb35ed5749172c46dcb73"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "type": "symbol",
+      "kind": "function",
+      "name": "evaluateAssessmentTool",
+      "label": "evaluateAssessmentTool",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 242,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "b54d0782596b006413826ff65f5aefa3e2028600d2721d3a3e387dfe65637b83"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalPostTool",
+      "type": "symbol",
+      "kind": "function",
+      "name": "evaluateCliGlobalPostTool",
+      "label": "evaluateCliGlobalPostTool",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 432,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "de9ffb2d2e5867f35c935ccaa7d05c3e6254561da1e918d54a068461039e3dc4"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "type": "symbol",
+      "kind": "function",
+      "name": "evaluateCliGlobalTool",
+      "label": "evaluateCliGlobalTool",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 384,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "2006d2a2d81387ec0bea256c1a86dd97728065d3085c85a1f54111b112dbc4fa"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizePostTool",
+      "type": "symbol",
+      "kind": "function",
+      "name": "evaluateModernizePostTool",
+      "label": "evaluateModernizePostTool",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 426,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "e3dffc78a8012657b920a6e8702cc8d2c6f662a6fe4c1ab47650de45248ad3b5"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "type": "symbol",
+      "kind": "function",
+      "name": "evaluateModernizeTool",
+      "label": "evaluateModernizeTool",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 306,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "e9df82532659a87d8c83d437794f9fa03434218ada892fcab27ea469feb892ad"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateProductBoundary",
+      "type": "symbol",
+      "kind": "function",
+      "name": "evaluateProductBoundary",
+      "label": "evaluateProductBoundary",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 225,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "5d45c9b27e708ab942e07eccff6bdd4e8602d27f4afa12abf3badf657fe9df0c"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:nativePostToolUseResult",
+      "type": "symbol",
+      "kind": "function",
+      "name": "nativePostToolUseResult",
+      "label": "nativePostToolUseResult",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 72,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "74c62ad979b27751f8b91369e87882fa0b0314c4ddee692f585412d49d6b24ab"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:nativePreToolUseResult",
+      "type": "symbol",
+      "kind": "function",
+      "name": "nativePreToolUseResult",
+      "label": "nativePreToolUseResult",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 54,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "770614c5c52af15f38ffab4dcc8c2582f1b0e17c9b222c2c3dd5b780f4cf8f39"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:normalizedAgentName",
+      "type": "symbol",
+      "kind": "function",
+      "name": "normalizedAgentName",
+      "label": "normalizedAgentName",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 82,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "d6faf00b2fbe446e7fbc9088e35541106c726fdead9105d774c9d0e30ac767d0"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:normalizedToolName",
+      "type": "symbol",
+      "kind": "function",
+      "name": "normalizedToolName",
+      "label": "normalizedToolName",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 95,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "8cf5c115acce13df443b0a2facb744efede4313487e330fe4d8345d53b7ef57d"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:parseObject",
+      "type": "symbol",
+      "kind": "function",
+      "name": "parseObject",
+      "label": "parseObject",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 25,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "8d8a04b7b102b37081fe1dd58ecfdb29714ed363759c954c8e7e2a13385790bd"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:run",
+      "type": "symbol",
+      "kind": "function",
+      "name": "run",
+      "label": "run",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 436,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "8d0b6bf00d06e33e1ec0e8955ce3bc8c37c0363cab2e9c63707d2c69c6b70294"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:serializedToolInput",
+      "type": "symbol",
+      "kind": "function",
+      "name": "serializedToolInput",
+      "label": "serializedToolInput",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 214,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "4de3826cb3c02c16282c875c664a51da9756190be4e80ad8788b5e6ac1a23f87"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:targets",
+      "type": "symbol",
+      "kind": "function",
+      "name": "targets",
+      "label": "targets",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 103,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "adb90af4763f32e72df8fe4081f1291e75af257957272125f0eece100a3113ae"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:targetsProductAgent",
+      "type": "symbol",
+      "kind": "function",
+      "name": "targetsProductAgent",
+      "label": "targetsProductAgent",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 107,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "4ae649b94d44dfbf9cf54bdc8561525b80a8fdf6e1fd4e1ad243d1a9b4026888"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:transcriptEvents",
+      "type": "symbol",
+      "kind": "function",
+      "name": "transcriptEvents",
+      "label": "transcriptEvents",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 114,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "0dda9950d8a52a6d4170baf252e6054fa40460f9a01fabb14fdd483d4014e1be"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:ALLOWED_ROUTER_AGENTS",
+      "type": "symbol",
+      "kind": "variable",
+      "name": "ALLOWED_ROUTER_AGENTS",
+      "label": "ALLOWED_ROUTER_AGENTS",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 8,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "0089d8c36e5cc6c0295a6c482b1727f4106600b9ed1d2e37a89547a853946e08"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:ALLOWED_ROUTER_TOOLS",
+      "type": "symbol",
+      "kind": "variable",
+      "name": "ALLOWED_ROUTER_TOOLS",
+      "label": "ALLOWED_ROUTER_TOOLS",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 7,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "a5e96605a0b6f85e9c90eff59babf5f6dc8e56b94b8c5b4667020f1254d13893"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:ASSESSMENT_COVERAGE",
+      "type": "symbol",
+      "kind": "variable",
+      "name": "ASSESSMENT_COVERAGE",
+      "label": "ASSESSMENT_COVERAGE",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 15,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "3b6badf7a8ff73edb4cf6b078ae6d138c7b774c7e26ed28e9670ba10eb3e4565"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:ASSESSMENT_COVERAGE_SOURCES",
+      "type": "symbol",
+      "kind": "variable",
+      "name": "ASSESSMENT_COVERAGE_SOURCES",
+      "label": "ASSESSMENT_COVERAGE_SOURCES",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 16,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "a10581ef6b899f8abedd6fb407fc23a4f691c26d47449f770e8c4db2a577cee2"
+    },
+    {
+      "id": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:TOOL_NAME_ALIASES",
+      "type": "symbol",
+      "kind": "variable",
+      "name": "TOOL_NAME_ALIASES",
+      "label": "TOOL_NAME_ALIASES",
+      "path": ".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "line": 17,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols",
+      "contentHash": "c6fa73ad063cfe8c56173409b8d41f2feefa126fb23fce4c6b1a6c919754f4c8"
     }
   ],
-  "edges": [],
+  "edges": [
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentPrompt",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:transcriptEvents",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentConfig",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentCoverageArgument",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentCoverageSourceArgument",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentPrompt",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:commandText",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:decision",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:run",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalPostTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:nativePostToolUseResult",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentConfig",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:nativePreToolUseResult",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:normalizedAgentName",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:normalizedToolName",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:parseObject",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:targetsProductAgent",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentConfig",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:decision",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateProductBoundary",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:normalizedAgentName",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:normalizedToolName",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:parseObject",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:targets",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateProductBoundary",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:decision",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:run",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:decision",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:run",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalPostTool",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:run",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:run",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizePostTool",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "calls",
+      "source": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:run",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "tier": "proven",
+      "resolved": true,
+      "confidence": 0.75,
+      "extractor": "conservative-js-calls"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentConfig",
+      "line": 152,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentCoverageArgument",
+      "line": 185,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentCoverageSourceArgument",
+      "line": 200,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:assessmentPrompt",
+      "line": 140,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:commandText",
+      "line": 176,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:decision",
+      "line": 40,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateAssessmentTool",
+      "line": 242,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalPostTool",
+      "line": 432,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateCliGlobalTool",
+      "line": 384,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizePostTool",
+      "line": 426,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateModernizeTool",
+      "line": 306,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:evaluateProductBoundary",
+      "line": 225,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:nativePostToolUseResult",
+      "line": 72,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:nativePreToolUseResult",
+      "line": 54,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:normalizedAgentName",
+      "line": 82,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:normalizedToolName",
+      "line": 95,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:parseObject",
+      "line": 25,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:run",
+      "line": 436,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:serializedToolInput",
+      "line": 214,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:targets",
+      "line": 103,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:targetsProductAgent",
+      "line": 107,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#function:transcriptEvents",
+      "line": 114,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:ALLOWED_ROUTER_AGENTS",
+      "line": 8,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:ALLOWED_ROUTER_TOOLS",
+      "line": 7,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:ASSESSMENT_COVERAGE_SOURCES",
+      "line": 16,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:ASSESSMENT_COVERAGE",
+      "line": 15,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "defines",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "symbol:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs#variable:TOOL_NAME_ALIASES",
+      "line": 17,
+      "resolved": true,
+      "confidence": 0.8,
+      "extractor": "conservative-js-symbols"
+    },
+    {
+      "type": "imports",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "runtime:javascript:crypto",
+      "specifier": "node:crypto",
+      "line": 1,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "javascript-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "runtime:javascript:fs",
+      "specifier": "node:fs",
+      "line": 2,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "javascript-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "runtime:javascript:os",
+      "specifier": "node:os",
+      "line": 3,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "javascript-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "runtime:javascript:path",
+      "specifier": "node:path",
+      "line": 4,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "javascript-imports"
+    },
+    {
+      "type": "imports",
+      "source": "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",
+      "target": "runtime:javascript:url",
+      "specifier": "node:url",
+      "line": 5,
+      "resolved": true,
+      "confidence": 0.85,
+      "extractor": "javascript-imports"
+    }
+  ],
   "warnings": [
     "Python AST unavailable: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
   ],
   "stats": {
-    "unresolvedCalls": 0
+    "unresolvedCalls": 32
   }
 }

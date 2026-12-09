@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-09T10:23:09.003Z"
+    "updated_at": "2026-12-09T10:49:13.803Z"
   },
   "policy": {
     "ponytail": "full",
@@ -25,7 +25,7 @@
   "lifecycle": {
     "phase": "build",
     "status": "active",
-    "active_task": "FOUNDATION",
+    "active_task": "WEBHOOK",
     "blocker": null,
     "next_action": "Run the task pre-flight."
   },
@@ -224,7 +224,7 @@
     {
       "id": "FOUNDATION",
       "outcome": "Set up minimal FastAPI and Next.js configuration, environment-only secrets, Railway settings, and test tooling",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -264,11 +264,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/FOUNDATION-config-tests-aa30ecdb-a5a3-417c-a848-f12264dcd706.json",
-            "hash": "d430de3a077d39b90ec680dedb422b3e3d310f056b2fa0d1c619bb876d39048c",
+            "path": ".genesis/evidence/FOUNDATION-config-tests-82d34926-afe6-4e9e-9803-e821df5e199e.json",
+            "hash": "a475551f8c6b5e77a11509db57ed504af3057daa7a68cd033d6eea046f0cd09d",
             "source_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e",
             "config_hash": "c75a17d87bff46e4ef513225526cd4eb86ea0282fc75b0099f39f487ee1f5714",
-            "observed_at": "2026-12-09T10:23:08.658Z"
+            "observed_at": "2026-12-09T10:40:45.190Z"
           }
         },
         {
@@ -276,8 +276,14 @@
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/FOUNDATION-independent-review-571269b3-656f-496b-b34b-5aa811b88682.json",
+            "hash": "6c6e520462c4c660187ecf9e1fb50491f945e35737f7b1a98a2985e3e3d4bd14",
+            "source_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e",
+            "config_hash": "c75a17d87bff46e4ef513225526cd4eb86ea0282fc75b0099f39f487ee1f5714",
+            "observed_at": "2026-12-09T10:49:12.656Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -286,7 +292,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:20:12.492Z",
-      "updated_at": "2026-12-09T00:20:12.493Z",
+      "updated_at": "2026-12-09T10:49:13.344Z",
       "base_manifest": {
         "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
         "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
@@ -296,7 +302,7 @@
     {
       "id": "WEBHOOK",
       "outcome": "Accept signed GitHub pull request events exactly once and enqueue them for asynchronous review",
-      "state": "queued",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -355,7 +361,21 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:20:12.708Z",
-      "updated_at": "2026-12-09T00:20:12.708Z"
+      "updated_at": "2026-12-09T00:20:12.708Z",
+      "base_manifest": {
+        ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "SPEC.md": "d7ca1a024d496d6874ba67761e8aa6b524daaa91c665ddccae546169c75f9f2d",
+        "backend/app/__init__.py": "91604ed2eeef716c42156944eb18c5108a1c2c99a3a83557929c0fa0da204887",
+        "backend/app/config.py": "1c354d72729cbd31180a028926a26649f15fe1ab6a0b045f48129963e00de9f5",
+        "backend/app/main.py": "3d03fd45e23446de1256ff033d0e48cdff31183d18130a13ede47926122a5a15",
+        "backend/tests/conftest.py": "3d8138f357975841466071711d1dcee701abcdbe2ed768199c01b4f7c1d36495",
+        "backend/tests/unit/test_config.py": "8d5b6f6e8c011462523411e0eaa0de604199bbdd0b149719c562d4a82dcc8e0a",
+        "frontend/package.json": "c2b87ca3aba64e3fc9fba4f71fbe1b7742375d6dcc4d9a05fd7d777c8cdb28dd",
+        "pyproject.toml": "d92e85e2b5b564320c3b6b272435ecf1c240cefcca49edb3b0239d2cdd1ed9db",
+        "railway.toml": "9555d987110704ba0279ebb4bbe7d59d7f87c5de080ad501a8197e77c69b0259"
+      }
     },
     {
       "id": "REVIEW",
@@ -753,7 +773,17 @@
   ],
   "learning_proposals": [],
   "cleanup_proposals": [],
-  "controls": [],
+  "controls": [
+    {
+      "id": "571269b3-656f-496b-b34b-5aa811b88682",
+      "at": "2026-12-09T10:49:12.656Z",
+      "action": "approve",
+      "task": "FOUNDATION",
+      "human": "mariem",
+      "reason": "Code examiné : secrets hors repr et résumé public, tests pertinents, aucun secret suivi par git",
+      "revision": null
+    }
+  ],
   "attempts": [
     {
       "id": "1c08c9dd-ddb3-4df5-a0c7-bb27d1aaaf3d",
@@ -850,6 +880,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-09T10:23:08.658Z"
+    },
+    {
+      "id": "82d34926-afe6-4e9e-9803-e821df5e199e",
+      "task": "FOUNDATION",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_config.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 24472,
+      "child_pid": 8608,
+      "started_at": "2026-12-09T10:40:41.128Z",
+      "status": "passed",
+      "before_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e",
+      "config_hash": "c75a17d87bff46e4ef513225526cd4eb86ea0282fc75b0099f39f487ee1f5714",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T10:40:45.190Z"
     }
   ],
   "authorizations": [],
@@ -857,13 +911,13 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-09T00:53:49.936Z",
+    "at": "2026-12-09T10:49:13.690Z",
     "revision": {
-      "commit": "d85efae49ac529b750567558f1c2c097f4b5c427",
+      "commit": "6822c05ae8fba9c962b9884af50352622e342793",
       "dirty": true,
       "source_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e"
     },
-    "active_task": "FOUNDATION",
+    "active_task": "WEBHOOK",
     "next_action": "Run the task pre-flight."
   },
   "legacy": null
