@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-09T00:53:50.032Z"
+    "updated_at": "2026-12-09T10:23:09.003Z"
   },
   "policy": {
     "ponytail": "full",
@@ -264,11 +264,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/FOUNDATION-config-tests-55b11809-4638-462a-bb57-ea8249652663.json",
-            "hash": "9d91312ecfd0c243c44bf36c5991cb976b76bef1ec6ca0bd7e7196f5500574ac",
+            "path": ".genesis/evidence/FOUNDATION-config-tests-aa30ecdb-a5a3-417c-a848-f12264dcd706.json",
+            "hash": "d430de3a077d39b90ec680dedb422b3e3d310f056b2fa0d1c619bb876d39048c",
             "source_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e",
             "config_hash": "c75a17d87bff46e4ef513225526cd4eb86ea0282fc75b0099f39f487ee1f5714",
-            "observed_at": "2026-12-09T00:52:23.400Z"
+            "observed_at": "2026-12-09T10:23:08.658Z"
           }
         },
         {
@@ -826,6 +826,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-09T00:52:23.400Z"
+    },
+    {
+      "id": "aa30ecdb-a5a3-417c-a848-f12264dcd706",
+      "task": "FOUNDATION",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_config.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 22580,
+      "child_pid": 18620,
+      "started_at": "2026-12-09T10:23:04.232Z",
+      "status": "passed",
+      "before_hash": "9428b730a58a07246f62a8580697be7bc8f5aa9aabdd72be6e43fcfd9c9b0b9e",
+      "config_hash": "c75a17d87bff46e4ef513225526cd4eb86ea0282fc75b0099f39f487ee1f5714",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T10:23:08.658Z"
     }
   ],
   "authorizations": [],
