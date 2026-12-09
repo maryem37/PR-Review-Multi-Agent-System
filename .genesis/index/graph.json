@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "ai_prev",
-  "revision": "6822c05ae8fba9c962b9884af50352622e342793",
-  "sourceHash": "9a65d28f39698fb0c3c678960809f7c2d2af746763afc7dfba5f490965fc0255",
+  "revision": "82babc2a1a5992c81ccdf365a524a513a75cc741",
+  "sourceHash": "c90bb3fdae536cc9b659baaba93b37233b866194f958a00cc92605156f0bbab3",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -47,7 +47,37 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "90d61f0057b93a6d5058ac4d1f38e45a15fa4d6012f1f1ad9133de6f2ddbef7f"
+      "contentHash": "c58d59e828cbbc3501225146f4c1c3b9542c49c3bd247e22ab06e93f51af4f6a"
+    },
+    {
+      "id": "file:backend/app/queue.py",
+      "type": "file",
+      "label": "backend/app/queue.py",
+      "path": "backend/app/queue.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "c53ba6f60e5869199182bbd991fe0de5f973f58cf3cec37e81b92512111c9576"
+    },
+    {
+      "id": "file:backend/app/webhooks.py",
+      "type": "file",
+      "label": "backend/app/webhooks.py",
+      "path": "backend/app/webhooks.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "2c00741c556c6f3738046a255daa2b66c3e9c9bdeef88446ae107a12f8b90cee"
+    },
+    {
+      "id": "file:backend/app/worker.py",
+      "type": "file",
+      "label": "backend/app/worker.py",
+      "path": "backend/app/worker.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "066643fa5844fd19725a9bd4970b9ada386a2379d5e54f05a866304f53a114d5"
     },
     {
       "id": "file:backend/tests/conftest.py",
@@ -68,6 +98,26 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "0437bb6701636fe0bb00590c5d7e975c651c9623fb7e668a8371f8084a946a04"
+    },
+    {
+      "id": "file:backend/tests/unit/test_idempotency.py",
+      "type": "file",
+      "label": "backend/tests/unit/test_idempotency.py",
+      "path": "backend/tests/unit/test_idempotency.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "7566a7d263f0f9edb918540634ff6ae7adac38ea16f9323c1a7dcc5cfdd0cce6"
+    },
+    {
+      "id": "file:backend/tests/unit/test_webhooks.py",
+      "type": "file",
+      "label": "backend/tests/unit/test_webhooks.py",
+      "path": "backend/tests/unit/test_webhooks.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "442242e96fdae814328d8ef6adbea2769ac1f0bc973f70fce06444f7bb2a7379"
     },
     {
       "id": "runtime:javascript:crypto",
@@ -996,7 +1046,7 @@
     }
   ],
   "warnings": [
-    "Python AST unavailable: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
+    "Python AST unavailable: python3 failed"
   ],
   "stats": {
     "unresolvedCalls": 32
