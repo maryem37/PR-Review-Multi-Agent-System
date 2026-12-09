@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-09T17:39:20.451Z"
+    "updated_at": "2026-12-09T19:20:11.210Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,11 +23,11 @@
     }
   },
   "lifecycle": {
-    "phase": "build",
-    "status": "blocked",
-    "active_task": "REVIEW",
-    "blocker": "The approved REVIEW scope excludes pyproject.toml, but the required LangGraph runtime dependency is not declared there; the local environment has LangGraph 1.2.9, which does not guarantee Railway can install it.",
-    "next_action": "Request user approval to reopen the plan, add pyproject.toml and the LangGraph runtime dependency/import gate to REVIEW, then rerun plan check and obtain plan approval before implementation."
+    "phase": "verify",
+    "status": "ready",
+    "active_task": null,
+    "blocker": null,
+    "next_action": "Choose the next task with genesis control resume <repo> ID. Queued: SERVICE-SECRETS."
   },
   "commands": {},
   "workflow": {
@@ -74,14 +74,14 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-09T16:05:43.431Z",
-      "source_hash": "5ad2924d24fc0bb1f86809c373f7e2f3ff999cd69db1614674af3a26afa2ff78"
+      "at": "2026-12-09T17:56:43.078Z",
+      "source_hash": "f0435cdbb4c7a74aeb076ded87d8c190af972988f8c71ab0cddc25a8103f62a9"
     },
     "plan_approval": {
       "human": "User",
       "reason": "User explicitly approved the revised plan in chat on 2026-12-09.",
-      "at": "2026-12-09T16:11:51.766Z",
-      "source_hash": "5ad2924d24fc0bb1f86809c373f7e2f3ff999cd69db1614674af3a26afa2ff78"
+      "at": "2026-12-09T18:32:58.101Z",
+      "source_hash": "f0435cdbb4c7a74aeb076ded87d8c190af972988f8c71ab0cddc25a8103f62a9"
     }
   },
   "artifacts": [
@@ -135,7 +135,17 @@
       }
     }
   ],
-  "assumptions": [],
+  "assumptions": [
+    {
+      "id": "ASSUMPTION-9b3f8f57",
+      "text": "For MVP aggregation, compute global confidence as the arithmetic mean of the four specialist confidence scores. Treat findings with the same file, line, and category as equivalent; merge their rationales, use the highest severity, and average their finding confidence values.",
+      "status": "open",
+      "source": "REVIEW implementation, 2026-12-09",
+      "recorded_at": "2026-12-09T18:35:18.552Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
   "invariants": [],
   "decisions": [
     {
@@ -412,15 +422,16 @@
     },
     {
       "id": "REVIEW",
-      "outcome": "Run four specialist reviewers in parallel and return deduplicated, confidence-scored findings within the supported diff and language limits",
-      "state": "blocked",
+      "outcome": "Run four specialist reviewers in parallel via LangGraph and return deduplicated, confidence-scored findings within the supported diff and language limits. Add only langgraph>=1.3,<2 to pyproject.toml for FR-5 and NFR-3.",
+      "state": "done",
       "risk": "high",
       "owner": null,
       "scope": [
         "backend/app/review/",
         "backend/tests/unit/test_review_graph.py",
         "backend/tests/unit/test_aggregator.py",
-        "backend/tests/unit/test_severity.py"
+        "backend/tests/unit/test_severity.py",
+        "pyproject.toml"
       ],
       "dependencies": [
         "FOUNDATION"
@@ -471,25 +482,56 @@
           "kind": "command",
           "command": "python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/REVIEW-review-tests-a99e6c99-192a-4a17-9caa-ecf3ab083efa.json",
+            "hash": "63599c593477c77717fd9901875e22a822cedc853ee850c7ecefb7a730ed0b87",
+            "source_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c",
+            "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+            "observed_at": "2026-12-09T18:45:27.242Z"
+          }
+        },
+        {
+          "id": "langgraph-import",
+          "kind": "command",
+          "command": "python -c \"from langgraph.graph import StateGraph, START, END\"",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/REVIEW-langgraph-import-e43c9923-7c55-4e98-8597-7660ae839f26.json",
+            "hash": "1edf6d6c23dee16b0db7c37946fb32491a76551195e181cec8d8a87c1d7e1571",
+            "source_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c",
+            "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+            "observed_at": "2026-12-09T18:45:33.769Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/REVIEW-independent-review-d13487bf-ae00-4474-84ae-292d2c619f0b.json",
+            "hash": "b08efbcef88a6fb96d53be25b7db4d5a6344dbfca28bce402c856a274d9a6bed",
+            "source_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c",
+            "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+            "observed_at": "2026-12-09T19:20:08.577Z"
+          }
         }
       ],
-      "next_action": "Request user approval to reopen the plan, add pyproject.toml and the LangGraph runtime dependency/import gate to REVIEW, then rerun plan check and obtain plan approval before implementation.",
-      "blocker": "The approved REVIEW scope excludes pyproject.toml, but the required LangGraph runtime dependency is not declared there; the local environment has LangGraph 1.2.9, which does not guarantee Railway can install it.",
-      "notes": [],
+      "next_action": "User independent review of the LangGraph graph, aggregator, diff limits, and gate evidence; after approval, complete REVIEW and name the next task explicitly.",
+      "blocker": null,
+      "notes": [
+        "pyproject.toml is in REVIEW scope only to declare langgraph>=1.3,<2 as a runtime dependency required by FR-5 and NFR-3.",
+        "The langgraph-import gate verifies that the StateGraph API used by REVIEW is available in the installed runtime dependency."
+      ],
       "failures": [],
-      "limitations": [],
+      "limitations": [
+        "The LangGraph review graph uses provider-neutral async model invokers supplied by its caller. This task does not configure a concrete LLM provider or wire the graph into the ARQ worker; no live model calls are made by the tests."
+      ],
       "created_at": "2026-12-09T00:20:12.914Z",
-      "updated_at": "2026-12-09T17:39:19.163Z",
+      "updated_at": "2026-12-09T19:20:09.814Z",
       "base_manifest": {
         ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
         ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
@@ -854,6 +896,24 @@
       "human": "User",
       "reason": "User explicitly approved the independent review of WEBHOOK and instructed completion plus next dependent task.",
       "revision": null
+    },
+    {
+      "id": "cc45a03f-92e1-45e5-b23b-46c23f64af77",
+      "at": "2026-12-09T17:55:07.649Z",
+      "action": "requeue",
+      "task": "REVIEW",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "d13487bf-ae00-4474-84ae-292d2c619f0b",
+      "at": "2026-12-09T19:20:08.577Z",
+      "action": "approve",
+      "task": "REVIEW",
+      "human": "User",
+      "reason": "User explicitly approved the independent review of REVIEW in chat on 2026-12-09, including the documented provider-injection and worker-wiring limitation.",
+      "revision": null
     }
   ],
   "attempts": [
@@ -1192,6 +1252,150 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-09T17:08:11.841Z"
+    },
+    {
+      "id": "a0e72f21-74ce-449f-8a51-20e9792e829c",
+      "task": "REVIEW",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 14888,
+      "child_pid": 27080,
+      "started_at": "2026-12-09T18:40:19.058Z",
+      "status": "passed",
+      "before_hash": "55d3b2c7e668a48562cf0faf8ca17c56e6c90a520a62fa831ec18c0d4e68d5f7",
+      "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T18:40:25.442Z"
+    },
+    {
+      "id": "22e1f36f-2b7b-4fa2-90bb-43bc46c76b61",
+      "task": "REVIEW",
+      "kind": "gate",
+      "command": "python -c \"from langgraph.graph import StateGraph, START, END\"",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 14888,
+      "child_pid": 8236,
+      "started_at": "2026-12-09T18:40:27.179Z",
+      "status": "passed",
+      "before_hash": "55d3b2c7e668a48562cf0faf8ca17c56e6c90a520a62fa831ec18c0d4e68d5f7",
+      "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T18:40:31.212Z"
+    },
+    {
+      "id": "66288448-74ab-4f45-8a20-116028fd4837",
+      "task": "REVIEW",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 19836,
+      "child_pid": 26916,
+      "started_at": "2026-12-09T18:43:51.985Z",
+      "status": "passed",
+      "before_hash": "2ff5c82457a8579d9e0af09182ef3148c15905a5bdb16acc7eea1c451ad4d82f",
+      "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T18:43:57.000Z"
+    },
+    {
+      "id": "0e13f71e-5918-4ae3-9f2f-2bab46ee53b1",
+      "task": "REVIEW",
+      "kind": "gate",
+      "command": "python -c \"from langgraph.graph import StateGraph, START, END\"",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 19836,
+      "child_pid": 11288,
+      "started_at": "2026-12-09T18:43:59.023Z",
+      "status": "passed",
+      "before_hash": "2ff5c82457a8579d9e0af09182ef3148c15905a5bdb16acc7eea1c451ad4d82f",
+      "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T18:44:03.110Z"
+    },
+    {
+      "id": "a99e6c99-192a-4a17-9caa-ecf3ab083efa",
+      "task": "REVIEW",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 5080,
+      "child_pid": 24892,
+      "started_at": "2026-12-09T18:45:21.418Z",
+      "status": "passed",
+      "before_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c",
+      "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T18:45:27.241Z"
+    },
+    {
+      "id": "e43c9923-7c55-4e98-8597-7660ae839f26",
+      "task": "REVIEW",
+      "kind": "gate",
+      "command": "python -c \"from langgraph.graph import StateGraph, START, END\"",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 5080,
+      "child_pid": 10076,
+      "started_at": "2026-12-09T18:45:29.361Z",
+      "status": "passed",
+      "before_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c",
+      "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T18:45:33.769Z"
     }
   ],
   "authorizations": [],
@@ -1199,14 +1403,14 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-09T17:39:20.183Z",
+    "at": "2026-12-09T19:20:11.078Z",
     "revision": {
-      "commit": "82babc2a1a5992c81ccdf365a524a513a75cc741",
+      "commit": "2b98a4b132724818c036ae7cb011dd2e13247047",
       "dirty": true,
-      "source_hash": "4c40d3ce5c98274b7ecdccd738a6f1802f863d7447addc378cd65d6e08e76d2c"
+      "source_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c"
     },
-    "active_task": "REVIEW",
-    "next_action": "Request user approval to reopen the plan, add pyproject.toml and the LangGraph runtime dependency/import gate to REVIEW, then rerun plan check and obtain plan approval before implementation."
+    "active_task": null,
+    "next_action": "Choose the next task with genesis control resume <repo> ID. Queued: SERVICE-SECRETS."
   },
   "legacy": null
 }
