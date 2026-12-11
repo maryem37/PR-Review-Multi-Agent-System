@@ -5,8 +5,8 @@
 - objective: Construire un agent IA de revue de pull requests GitHub. Déclencheur : webhook GitHub à l’ouverture ou mise à jour d’une PR, signature HMAC vérifiée, clé d’idempotence, puis mise en file Redis + ARQ. Orchestration : LangGraph, quatre agents spécialistes en parallèle (security, quality, tests, docs), puis agrégateur qui fusionne, déduplique et calcule une confiance globale. Sortie : revue structurée postée sur la PR, chaque finding avec agent_type, severity, category, file/line, confidence et rationale. Mémoire : RAG hybride vectoriel et full-text dans Tiger Cloud (Postgres, pgvector/pgvectorscale, TimescaleDB). Observabilité : table hypertable agent_events pour traces, audit et coûts. Human-in-the-loop : confiance faible ou finding CRITICAL vers file d’approbation humaine. Stack : FastAPI, Redis/ARQ, LangGraph, Next.js minimal, Railway. Contraintes : MVP gratuit ou peu coûteux (Upstash Redis, crédits Tiger Cloud), frontend très simple. Hors périmètre : multi-tenant, scaling à 10 000 PR/min. Critères de réussite : un webhook signé déclenche une revue postée sur une PR de test, les événements apparaissent dans agent_events, et une revue peu confiante arrive dans la file humaine.
 - phase/status: build/blocked
 - active task: SERVICE-SECRETS — Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only psycopg[binary]>=3.3,<4 for the authenticated Tiger Cloud PostgreSQL connection check.
-- blocker: The authorized diagnostic run identified Tiger Cloud connectivity as failing; credentials and connection details stayed hidden. Redis was not checked because the gate stops after the Tiger check fails. No further network authorization remains.
-- next action: Verify TIGER_DATABASE_URL against Tiger Console connection details (including the newly rotated password and URL-encoding of reserved characters); then explicitly authorize another bounded network check. Redis remains unverified.
+- blocker: The current local TIGER_DATABASE_URL and downloaded Tiger credentials still contain the Tiger password previously exposed in chat. No network check was run.
+- next action: Rotate the Tiger Cloud password again, download fresh service credentials, update .env from that fresh source, then explicitly authorize one bounded network check.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
 - gates: provider-config-tests:stale, postgres-driver-import:stale, provider-secrets:fail, independent-review:pending
 - recent failures: none
@@ -19,10 +19,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: e1ab75537d9dc59f9d094ee3c3237a6aa40c7182c1dbf3b98f5307eb0ea3e0f3. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: 30fe361652ebd6f3e84001bc3b5be8c576603fbbb1aa2d939426a5df81a9fddb. Use --since only after receiving that full packet; kickoff is not the packet.
 - KNOWLEDGE-6d3a7b64: Downloaded Tiger credentials are stale
+- KNOWLEDGE-7629e020: Tiger credentials still use exposed password
 - DECISION-c42f17df: Latency severity and code chunk retention
-- KNOWLEDGE-0935c510: GitHub App PEM newline handling
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.
