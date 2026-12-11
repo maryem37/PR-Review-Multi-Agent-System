@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "ai_prev",
-  "revision": "2b98a4b132724818c036ae7cb011dd2e13247047",
-  "sourceHash": "104eec59483d04c93a84e5b9bd3cfdf0fb9f48ab06531193450d73d8b736512c",
+  "revision": "37336bf1a37155cb764a6425bbf75a61e6f4b153",
+  "sourceHash": "161c84d68123b6fde7eb8428ecb16152a4acfda9296717c90f09aab69fb51895",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -180,6 +180,16 @@
       "contentHash": "7566a7d263f0f9edb918540634ff6ae7adac38ea16f9323c1a7dcc5cfdd0cce6"
     },
     {
+      "id": "file:backend/tests/unit/test_provider_secrets.py",
+      "type": "file",
+      "label": "backend/tests/unit/test_provider_secrets.py",
+      "path": "backend/tests/unit/test_provider_secrets.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "739b5b0143bf8780df799dfa875480d66cd61bf120aa71462da999a564d6cd74"
+    },
+    {
       "id": "file:backend/tests/unit/test_review_graph.py",
       "type": "file",
       "label": "backend/tests/unit/test_review_graph.py",
@@ -208,6 +218,16 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "442242e96fdae814328d8ef6adbea2769ac1f0bc973f70fce06444f7bb2a7379"
+    },
+    {
+      "id": "file:scripts/check_provider_secrets.py",
+      "type": "file",
+      "label": "scripts/check_provider_secrets.py",
+      "path": "scripts/check_provider_secrets.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "0732f5c94a9f9446a8f936075258a825eaf7525786bedecd9dff504816cae793"
     },
     {
       "id": "runtime:javascript:crypto",

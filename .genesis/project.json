@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-09T19:20:11.210Z"
+    "updated_at": "2026-12-11T01:25:45.688Z"
   },
   "policy": {
     "ponytail": "full",
@@ -23,11 +23,11 @@
     }
   },
   "lifecycle": {
-    "phase": "verify",
-    "status": "ready",
-    "active_task": null,
-    "blocker": null,
-    "next_action": "Choose the next task with genesis control resume <repo> ID. Queued: SERVICE-SECRETS."
+    "phase": "build",
+    "status": "blocked",
+    "active_task": "SERVICE-SECRETS",
+    "blocker": "The authorized diagnostic run identified Tiger Cloud connectivity as failing; credentials and connection details stayed hidden. Redis was not checked because the gate stops after the Tiger check fails. No further network authorization remains.",
+    "next_action": "Verify TIGER_DATABASE_URL against Tiger Console connection details (including the newly rotated password and URL-encoding of reserved characters); then explicitly authorize another bounded network check. Redis remains unverified."
   },
   "commands": {},
   "workflow": {
@@ -74,14 +74,14 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-09T17:56:43.078Z",
-      "source_hash": "f0435cdbb4c7a74aeb076ded87d8c190af972988f8c71ab0cddc25a8103f62a9"
+      "at": "2026-12-09T19:32:04.180Z",
+      "source_hash": "556331873b094086242763377c2be18fa445c11e49ba8651104e70ce458ea39c"
     },
     "plan_approval": {
       "human": "User",
-      "reason": "User explicitly approved the revised plan in chat on 2026-12-09.",
-      "at": "2026-12-09T18:32:58.101Z",
-      "source_hash": "f0435cdbb4c7a74aeb076ded87d8c190af972988f8c71ab0cddc25a8103f62a9"
+      "reason": "User explicitly approved the revised SERVICE-SECRETS plan in chat on 2026-12-09.",
+      "at": "2026-12-09T19:40:58.003Z",
+      "source_hash": "556331873b094086242763377c2be18fa445c11e49ba8651104e70ce458ea39c"
     }
   },
   "artifacts": [
@@ -194,6 +194,15 @@
       "paths": [
         "railway.toml"
       ]
+    },
+    {
+      "id": "KNOWLEDGE-0935c510",
+      "title": "GitHub App PEM newline handling",
+      "text": "The local .env contains GITHUB_APP_PRIVATE_KEY as literal escaped newline sequences. python-dotenv parses it as a one-line string; backend Settings.from_env passes it through unchanged. SERVICE-SECRETS checks presence only and does not validate PEM syntax. Any GitHub App signing task must normalize escaped newline sequences to actual PEM line breaks or supply a multiline value. No key contents are recorded.",
+      "source": "Local .env metadata and backend/app/config.py inspection, 2026-12-11",
+      "tags": [],
+      "recorded_at": "2026-12-11T00:27:37.557Z",
+      "paths": []
     }
   ],
   "tasks": [
@@ -795,14 +804,15 @@
     },
     {
       "id": "SERVICE-SECRETS",
-      "outcome": "Validate service credentials and connectivity without exposing or committing secrets",
-      "state": "queued",
+      "outcome": "Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only psycopg[binary]>=3.3,<4 for the authenticated Tiger Cloud PostgreSQL connection check.",
+      "state": "blocked",
       "risk": "medium",
       "owner": null,
       "scope": [
         "scripts/check_provider_secrets.py",
         "backend/tests/unit/test_provider_secrets.py",
-        ".env.example"
+        ".env.example",
+        "pyproject.toml"
       ],
       "dependencies": [
         "FOUNDATION"
@@ -837,16 +847,42 @@
           "kind": "command",
           "command": "python -m pytest backend/tests/unit/test_provider_secrets.py",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/SERVICE-SECRETS-provider-config-tests-3e24d75e-42d2-4414-a88e-2cdc07d8bee0.json",
+            "hash": "ba0c61bf78288059b98137f3e440d603734ceb66d2a355e44d329b68233499ea",
+            "source_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
+            "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+            "observed_at": "2026-12-09T19:48:35.580Z"
+          }
+        },
+        {
+          "id": "postgres-driver-import",
+          "kind": "command",
+          "command": "python -c \"import psycopg\"",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/SERVICE-SECRETS-postgres-driver-import-62d1b050-32a9-4109-9e5d-390bd7eb34b2.json",
+            "hash": "6c3ff582daab931aea7a9111c1b35741e2de1cc45f589f757a1b49229a7b4635",
+            "source_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
+            "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+            "observed_at": "2026-12-09T19:48:40.238Z"
+          }
         },
         {
           "id": "provider-secrets",
           "kind": "runtime",
           "command": "python scripts/check_provider_secrets.py",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null,
+          "status": "fail",
+          "evidence": {
+            "path": ".genesis/evidence/SERVICE-SECRETS-provider-secrets-2008489c-ac44-4c5e-a853-da696b89b6aa.json",
+            "hash": "74da225e01b76e6c38434316250559e1bbe65313283657ad7798b7169cf62e79",
+            "source_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
+            "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+            "observed_at": "2026-12-09T19:48:45.649Z"
+          },
           "max_age": 300
         },
         {
@@ -858,13 +894,46 @@
           "evidence": null
         }
       ],
-      "next_action": "Run the task pre-flight.",
-      "blocker": null,
-      "notes": [],
+      "next_action": "Verify TIGER_DATABASE_URL against Tiger Console connection details (including the newly rotated password and URL-encoding of reserved characters); then explicitly authorize another bounded network check. Redis remains unverified.",
+      "blocker": "The authorized diagnostic run identified Tiger Cloud connectivity as failing; credentials and connection details stayed hidden. Redis was not checked because the gate stops after the Tiger check fails. No further network authorization remains.",
+      "notes": [
+        "pyproject.toml is in SERVICE-SECRETS scope only to declare psycopg[binary]>=3.3,<4, the PostgreSQL driver required to authenticate to Tiger Cloud and run a read-only connectivity check.",
+        "The postgres-driver-import gate proves that the declared driver is installed before the provider connectivity gate runs."
+      ],
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:34:20.683Z",
-      "updated_at": "2026-12-09T00:34:20.683Z"
+      "updated_at": "2026-12-11T01:25:36.392Z",
+      "base_manifest": {
+        ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
+        ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "README.md": "d5f101f8db33e56359ba711288633e207b2c2e35f2bc2c1968560033061385fa",
+        "SPEC.md": "6995c8771759be88137b5a4ea0d5158c58621cf48521d61f4445da14fa8c1de7",
+        "backend/app/__init__.py": "91604ed2eeef716c42156944eb18c5108a1c2c99a3a83557929c0fa0da204887",
+        "backend/app/config.py": "1c354d72729cbd31180a028926a26649f15fe1ab6a0b045f48129963e00de9f5",
+        "backend/app/main.py": "4399947361c746328633ac9c3691928e76573bf927d325b4cb63220c6a591ae6",
+        "backend/app/queue.py": "53ebef6ec2d6da082cff48c242a33fcb9fb63270a5776130b63e568a588dc5ff",
+        "backend/app/review/__init__.py": "998e417a0208efa93cf3f4d0f6bdbc75d1e60683a46d3a66c053e8d21c17a9d5",
+        "backend/app/review/agents.py": "86e87317d81ea075065552730f66986628534363fd8afdf82e7440747c4894ab",
+        "backend/app/review/aggregator.py": "ac996299e32fa9bf8514e1cda442a4486ebb3f966c68eeb0cdbeb1344747d6d5",
+        "backend/app/review/diffs.py": "436d518acdd42b12e99d6dabe8917287423429388e9a1442063dc87270f9fa6d",
+        "backend/app/review/graph.py": "a8f703ccbf0e7fed30a56eaab7bc4e6e9e684733e7184cad6e8a5297d2052bf4",
+        "backend/app/review/models.py": "d3aa4ec06dc64205636b82cf505ff3fe73a98c60592cc1946f2d5c5f11efc571",
+        "backend/app/webhooks.py": "259bc1a80158f5f51c1377dbc1a0c7cea191d973f226c4522ad417d4424fdd9a",
+        "backend/app/worker.py": "18952c6ce727c50b9021215d2ffdc1122c104b89f2e611155d54e348960db0cc",
+        "backend/tests/conftest.py": "3d8138f357975841466071711d1dcee701abcdbe2ed768199c01b4f7c1d36495",
+        "backend/tests/unit/test_aggregator.py": "355e430f3eb8744ce91bb0a33df2af223997d0d6dd1c3bf8a1929cc84169095d",
+        "backend/tests/unit/test_config.py": "8d5b6f6e8c011462523411e0eaa0de604199bbdd0b149719c562d4a82dcc8e0a",
+        "backend/tests/unit/test_idempotency.py": "af2f52d611b4b093d5f003d8e10d391f591bec05896544d9779c5a1d1a1a6244",
+        "backend/tests/unit/test_review_graph.py": "15d62714b6862bf3dca947b6750bf36e261afbd9b10a152db12c84c5565575b9",
+        "backend/tests/unit/test_severity.py": "15ccc7806a89c5e97b0b2af03e1ed67085b4b3fb29be97f9636bc68ed11ef17c",
+        "backend/tests/unit/test_webhooks.py": "7f4a49293bdf0c2d4e320f56b9fdd8cdbaf1a68afaed5977572b97f3454b809e",
+        "frontend/package.json": "c2b87ca3aba64e3fc9fba4f71fbe1b7742375d6dcc4d9a05fd7d777c8cdb28dd",
+        "pyproject.toml": "9297e3e77631170ca708fa46b8d26294784a5866def201325d016dd361b2c755",
+        "railway.toml": "9555d987110704ba0279ebb4bbe7d59d7f87c5de080ad501a8197e77c69b0259"
+      }
     }
   ],
   "learning_proposals": [],
@@ -913,6 +982,78 @@
       "task": "REVIEW",
       "human": "User",
       "reason": "User explicitly approved the independent review of REVIEW in chat on 2026-12-09, including the documented provider-injection and worker-wiring limitation.",
+      "revision": null
+    },
+    {
+      "id": "531d0564-ca4e-48f9-b77b-765d21fd8d08",
+      "at": "2026-12-11T00:27:18.464Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "c58f1ff0-6515-4941-931e-935f4d65cd3a",
+      "at": "2026-12-11T00:30:41.586Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "6a2dad29-fb66-485c-a66f-f738259123a0",
+      "at": "2026-12-11T00:34:04.782Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "d21722ea-3296-4f60-90b1-22d92c307822",
+      "at": "2026-12-11T00:51:35.736Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "a8817e4d-3fd8-4fb8-ae44-e1a8154faf64",
+      "at": "2026-12-11T00:53:30.803Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "fdf22330-42ec-4378-ae89-347078d18385",
+      "at": "2026-12-11T00:55:28.776Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "ce4f95c3-4d40-423a-bdc9-f1d8fe0558bc",
+      "at": "2026-12-11T01:24:22.257Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "6efe74c7-92e8-4bc2-9ac0-2b910c885f13",
+      "at": "2026-12-11T01:25:30.825Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
       "revision": null
     }
   ],
@@ -1396,21 +1537,265 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-09T18:45:33.769Z"
+    },
+    {
+      "id": "3e24d75e-42d2-4414-a88e-2cdc07d8bee0",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 23664,
+      "child_pid": 29136,
+      "started_at": "2026-12-09T19:48:33.110Z",
+      "status": "passed",
+      "before_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "REDIS_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "MODEL_API_KEY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_APP_ID": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_APP_PRIVATE_KEY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_WEBHOOK_SECRET": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_TEST_REPOSITORY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T19:48:35.580Z"
+    },
+    {
+      "id": "62d1b050-32a9-4109-9e5d-390bd7eb34b2",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -c \"import psycopg\"",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 23664,
+      "child_pid": 30468,
+      "started_at": "2026-12-09T19:48:37.313Z",
+      "status": "passed",
+      "before_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "REDIS_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "MODEL_API_KEY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_APP_ID": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_APP_PRIVATE_KEY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_WEBHOOK_SECRET": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_TEST_REPOSITORY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-09T19:48:40.238Z"
+    },
+    {
+      "id": "2008489c-ac44-4c5e-a853-da696b89b6aa",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 23664,
+      "child_pid": 26296,
+      "started_at": "2026-12-09T19:48:42.216Z",
+      "status": "failed",
+      "before_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "REDIS_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "MODEL_API_KEY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_APP_ID": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_APP_PRIVATE_KEY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_WEBHOOK_SECRET": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74",
+          "GITHUB_TEST_REPOSITORY": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-12-09T19:48:45.649Z"
+    },
+    {
+      "id": "5e51815b-11c0-4507-a513-f304ed7f61c6",
+      "task": "SERVICE-SECRETS",
+      "kind": "worker",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 599993,
+      "authorization": "service-secrets-provider-check-20261211",
+      "pid": 18184,
+      "child_pid": 23628,
+      "started_at": "2026-12-11T00:28:02.480Z",
+      "status": "failed",
+      "before_hash": "96188e14a4d188e86aff4fafe7361dc2558cbeb1c33b19b04a00cf9bd271309d",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "98ac11f3ce1cf7d280726a701545419c570081fa3e9fac4ffbb11d1a0ae498cd",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "9dfe7e98ba276718e8b3294c74aeb66194dca5b6372a82948f675fce0984bdf2",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-12-11T00:28:19.156Z",
+      "stdout": "",
+      "stderr": "A provider connectivity check failed; credentials and connection details were not printed.\r\n",
+      "exit_code": 1,
+      "after_hash": "96188e14a4d188e86aff4fafe7361dc2558cbeb1c33b19b04a00cf9bd271309d"
+    },
+    {
+      "id": "68be7757-50ce-46a3-b8b2-36165145cf1e",
+      "task": "SERVICE-SECRETS",
+      "kind": "worker",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 599996,
+      "authorization": "service-secrets-provider-check-20261211-retry",
+      "pid": 25320,
+      "child_pid": 1640,
+      "started_at": "2026-12-11T00:51:46.050Z",
+      "status": "failed",
+      "before_hash": "96188e14a4d188e86aff4fafe7361dc2558cbeb1c33b19b04a00cf9bd271309d",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "ed9f1cd63336e097292af7dd9e2c03a13d90d48e2520f983bddcafd9f9c7168f",
+          "REDIS_URL": "98ac11f3ce1cf7d280726a701545419c570081fa3e9fac4ffbb11d1a0ae498cd",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "9dfe7e98ba276718e8b3294c74aeb66194dca5b6372a82948f675fce0984bdf2",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-12-11T00:51:51.378Z",
+      "stdout": "",
+      "stderr": "A provider connectivity check failed; credentials and connection details were not printed.\r\n",
+      "exit_code": 1,
+      "after_hash": "96188e14a4d188e86aff4fafe7361dc2558cbeb1c33b19b04a00cf9bd271309d"
+    },
+    {
+      "id": "ce3c1bc5-0423-46a0-a6c0-47d7657d3676",
+      "task": "SERVICE-SECRETS",
+      "kind": "worker",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 599993,
+      "authorization": "service-secrets-provider-check-20261211-third",
+      "pid": 28348,
+      "child_pid": 23740,
+      "started_at": "2026-12-11T01:24:39.007Z",
+      "status": "failed",
+      "before_hash": "5d3f2d090ac3825a4bda1ba59c47c480d9f4b9ca2cfcc615c9822702f82687d3",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "ed9f1cd63336e097292af7dd9e2c03a13d90d48e2520f983bddcafd9f9c7168f",
+          "REDIS_URL": "98ac11f3ce1cf7d280726a701545419c570081fa3e9fac4ffbb11d1a0ae498cd",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "9dfe7e98ba276718e8b3294c74aeb66194dca5b6372a82948f675fce0984bdf2",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-12-11T01:24:42.557Z",
+      "stdout": "",
+      "stderr": "Tiger Cloud connectivity check failed; credentials and connection details were not printed.\r\n",
+      "exit_code": 1,
+      "after_hash": "5d3f2d090ac3825a4bda1ba59c47c480d9f4b9ca2cfcc615c9822702f82687d3"
     }
   ],
-  "authorizations": [],
+  "authorizations": [
+    {
+      "id": "service-secrets-provider-check-20261211",
+      "task": "SERVICE-SECRETS",
+      "command": "python scripts/check_provider_secrets.py",
+      "human": "maryem37",
+      "reason": "User confirmed .env is complete and the exposed GitHub App key was replaced; authorize one provider connectivity validation using Tiger Cloud SELECT 1 and Redis PING.",
+      "expires_at": "2026-12-11T00:42:00.000Z",
+      "timeout": 600000,
+      "status": "revoked",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "created_at": "2026-12-11T00:27:47.844Z",
+      "revoked_at": "2026-12-11T00:34:02.406Z"
+    },
+    {
+      "id": "service-secrets-provider-check-20261211-retry",
+      "task": "SERVICE-SECRETS",
+      "command": "python scripts/check_provider_secrets.py",
+      "human": "maryem37",
+      "reason": "User explicitly approved one new network verification after the local preflight confirmed the Tiger password differs from the exposed value; check is Tiger SELECT 1 and Redis PING.",
+      "expires_at": "2026-12-11T01:10:00.000Z",
+      "timeout": 600000,
+      "status": "revoked",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "created_at": "2026-12-11T00:51:38.138Z",
+      "revoked_at": "2026-12-11T00:55:23.833Z"
+    },
+    {
+      "id": "service-secrets-provider-check-20261211-third",
+      "task": "SERVICE-SECRETS",
+      "command": "python scripts/check_provider_secrets.py",
+      "human": "maryem37",
+      "reason": "User explicitly approved one diagnostic provider connectivity attempt after confirming the Tiger password rotation; revised checker safely identifies which provider fails.",
+      "expires_at": "2026-12-11T01:44:00.000Z",
+      "timeout": 600000,
+      "status": "revoked",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "created_at": "2026-12-11T01:24:27.771Z",
+      "revoked_at": "2026-12-11T01:25:25.698Z"
+    }
+  ],
   "experiments": [],
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-09T19:20:11.078Z",
+    "at": "2026-12-11T01:25:45.419Z",
     "revision": {
-      "commit": "2b98a4b132724818c036ae7cb011dd2e13247047",
+      "commit": "37336bf1a37155cb764a6425bbf75a61e6f4b153",
       "dirty": true,
-      "source_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c"
+      "source_hash": "5d3f2d090ac3825a4bda1ba59c47c480d9f4b9ca2cfcc615c9822702f82687d3"
     },
-    "active_task": null,
-    "next_action": "Choose the next task with genesis control resume <repo> ID. Queued: SERVICE-SECRETS."
+    "active_task": "SERVICE-SECRETS",
+    "next_action": "Verify TIGER_DATABASE_URL against Tiger Console connection details (including the newly rotated password and URL-encoding of reserved characters); then explicitly authorize another bounded network check. Redis remains unverified."
   },
   "legacy": null
 }

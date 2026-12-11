@@ -18,9 +18,11 @@ digraph genesis {
   "file:backend/tests/unit/test_aggregator.py" [label="backend/tests/unit/test_aggregator.py",class="file"];
   "file:backend/tests/unit/test_config.py" [label="backend/tests/unit/test_config.py",class="file"];
   "file:backend/tests/unit/test_idempotency.py" [label="backend/tests/unit/test_idempotency.py",class="file"];
+  "file:backend/tests/unit/test_provider_secrets.py" [label="backend/tests/unit/test_provider_secrets.py",class="file"];
   "file:backend/tests/unit/test_review_graph.py" [label="backend/tests/unit/test_review_graph.py",class="file"];
   "file:backend/tests/unit/test_severity.py" [label="backend/tests/unit/test_severity.py",class="file"];
   "file:backend/tests/unit/test_webhooks.py" [label="backend/tests/unit/test_webhooks.py",class="file"];
+  "file:scripts/check_provider_secrets.py" [label="scripts/check_provider_secrets.py",class="file"];
   "runtime:javascript:crypto" [label="crypto",class="runtime"];
   "runtime:javascript:fs" [label="fs",class="runtime"];
   "runtime:javascript:os" [label="os",class="runtime"];
