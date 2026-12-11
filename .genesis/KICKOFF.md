@@ -19,10 +19,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: 4b7859feb380f07de65b68a966de23666b3dbcaa03ddd2569efffab73bf1b05f. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: e1ab75537d9dc59f9d094ee3c3237a6aa40c7182c1dbf3b98f5307eb0ea3e0f3. Use --since only after receiving that full packet; kickoff is not the packet.
+- KNOWLEDGE-6d3a7b64: Downloaded Tiger credentials are stale
 - DECISION-c42f17df: Latency severity and code chunk retention
 - KNOWLEDGE-0935c510: GitHub App PEM newline handling
-- DECISION-bdf4f06b: Decisions MVP revue PR
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

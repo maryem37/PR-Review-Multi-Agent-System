@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-11T01:29:25.063Z"
+    "updated_at": "2026-12-11T11:45:39.740Z"
   },
   "policy": {
     "ponytail": "full",
@@ -202,6 +202,15 @@
       "source": "Local .env metadata and backend/app/config.py inspection, 2026-12-11",
       "tags": [],
       "recorded_at": "2026-12-11T00:27:37.557Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-6d3a7b64",
+      "title": "Downloaded Tiger credentials are stale",
+      "text": "Read-only comparison found Downloads/tiger-cloud-test-credentials.env still contains the previously exposed Tiger password; its host and port also differ from local TIGER_DATABASE_URL. Treat that downloaded file as stale and do not copy it into .env. Refresh current connection details in Tiger Console. No credential values are recorded.",
+      "source": "Local metadata comparison of Tiger credential files, 2026-12-11",
+      "tags": [],
+      "recorded_at": "2026-12-11T11:45:38.633Z",
       "paths": []
     }
   ],
@@ -1788,10 +1797,10 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-11T01:29:24.802Z",
+    "at": "2026-12-11T11:45:39.581Z",
     "revision": {
-      "commit": "1db798bc93df29c9b500a0c9026611042454fbff",
-      "dirty": false,
+      "commit": "c19ece1b8e3c19ba29af7dae145000f3dd982c64",
+      "dirty": true,
       "source_hash": "5d3f2d090ac3825a4bda1ba59c47c480d9f4b9ca2cfcc615c9822702f82687d3"
     },
     "active_task": "SERVICE-SECRETS",
