@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: User at 2026-12-09T16:11:51.766Z
+- plan approval: User at 2026-12-09T19:40:58.003Z
 
 ## Tasks
 
@@ -24,13 +24,13 @@
 - gates: webhook-tests: python -m pytest backend/tests/unit/test_webhooks.py backend/tests/unit/test_idempotency.py, arq-import: python -c "import arq", independent-review: pass
 - next: User independent review of the diff and gate evidence; after approval, complete WEBHOOK and start only its declared dependent task.
 
-### REVIEW — Run four specialist reviewers in parallel and return deduplicated, confidence-scored findings within the supported diff and language limits
+### REVIEW — Run four specialist reviewers in parallel via LangGraph and return deduplicated, confidence-scored findings within the supported diff and language limits. Add only langgraph>=1.3,<2 to pyproject.toml for FR-5 and NFR-3.
 
-- state/risk: blocked / high
+- state/risk: done / high
 - requirements: FR-5, FR-6, FR-7, AC-4, AC-5, AC-9, AC-12
-- scope: backend/app/review/, backend/tests/unit/test_review_graph.py, backend/tests/unit/test_aggregator.py, backend/tests/unit/test_severity.py
-- gates: review-tests: python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py, independent-review: pending
-- next: Request user approval to reopen the plan, add pyproject.toml and the LangGraph runtime dependency/import gate to REVIEW, then rerun plan check and obtain plan approval before implementation.
+- scope: backend/app/review/, backend/tests/unit/test_review_graph.py, backend/tests/unit/test_aggregator.py, backend/tests/unit/test_severity.py, pyproject.toml
+- gates: review-tests: python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py, langgraph-import: python -c "from langgraph.graph import StateGraph, START, END", independent-review: pass
+- next: User independent review of the LangGraph graph, aggregator, diff limits, and gate evidence; after approval, complete REVIEW and name the next task explicitly.
 
 ### MEMORY-AUDIT — Run hybrid retrieval and integration tests against real Tiger Cloud; persist audit and cost events with 30-day trace and code-chunk retention.
 
@@ -56,11 +56,11 @@
 - gates: github-tests: python -m pytest backend/tests/integration/test_github_review.py, live-pr: python scripts/check_live_pr.py --max-seconds 300, independent-review: pending
 - next: Run the task pre-flight.
 
-### SERVICE-SECRETS — Validate service credentials and connectivity without exposing or committing secrets
+### SERVICE-SECRETS — Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only psycopg[binary]>=3.3,<4 for the authenticated Tiger Cloud PostgreSQL connection check.
 
-- state/risk: queued / medium
+- state/risk: blocked / medium
 - requirements: NFR-2
-- scope: scripts/check_provider_secrets.py, backend/tests/unit/test_provider_secrets.py, .env.example
-- gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, provider-secrets: python scripts/check_provider_secrets.py, independent-review: pending
-- next: Run the task pre-flight.
+- scope: scripts/check_provider_secrets.py, backend/tests/unit/test_provider_secrets.py, .env.example, pyproject.toml
+- gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, postgres-driver-import: python -c "import psycopg", provider-secrets: python scripts/check_provider_secrets.py, independent-review: pending
+- next: Verify TIGER_DATABASE_URL against Tiger Console connection details (including the newly rotated password and URL-encoding of reserved characters); then explicitly authorize another bounded network check. Redis remains unverified.
 

@@ -1,0 +1,30 @@
+{
+  "task": "REVIEW",
+  "gate": "review-tests",
+  "kind": "command",
+  "attempt": "a99e6c99-192a-4a17-9caa-ecf3ab083efa",
+  "command": "python -m pytest backend/tests/unit/test_review_graph.py backend/tests/unit/test_aggregator.py",
+  "started_at": "2026-12-09T18:45:21.418Z",
+  "observed_at": "2026-12-09T18:45:27.242Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0\r\nrootdir: D:\\ai_prev\r\nconfigfile: pyproject.toml\r\ncollected 11 items\r\n\r\nbackend\\tests\\unit\\test_review_graph.py .....                            [ 45%]\r\nbackend\\tests\\unit\\test_aggregator.py ......                             [100%]\r\n\r\n============================= 11 passed in 2.96s ==============================\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "2b98a4b132724818c036ae7cb011dd2e13247047",
+    "dirty": true
+  },
+  "source_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c",
+  "before_hash": "0d0e44abf9c5df00fc9ed09b5d4f6bff60b5c9ee8ca9c9e11240bfdbf18c090c",
+  "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "63599c593477c77717fd9901875e22a822cedc853ee850c7ecefb7a730ed0b87"
+}

@@ -1,0 +1,30 @@
+{
+  "task": "REVIEW",
+  "gate": "langgraph-import",
+  "kind": "command",
+  "attempt": "0e13f71e-5918-4ae3-9f2f-2bab46ee53b1",
+  "command": "python -c \"from langgraph.graph import StateGraph, START, END\"",
+  "started_at": "2026-12-09T18:43:59.023Z",
+  "observed_at": "2026-12-09T18:44:03.110Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "2b98a4b132724818c036ae7cb011dd2e13247047",
+    "dirty": true
+  },
+  "source_hash": "2ff5c82457a8579d9e0af09182ef3148c15905a5bdb16acc7eea1c451ad4d82f",
+  "before_hash": "2ff5c82457a8579d9e0af09182ef3148c15905a5bdb16acc7eea1c451ad4d82f",
+  "config_hash": "08c29af1a9c2428646053de93f07f03cca0779fec485ad8118420059637ec277",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "9771e68f493d3a45caff5bf520e9592cb860c8e7d2edcad48238ceb287938ac3"
+}
