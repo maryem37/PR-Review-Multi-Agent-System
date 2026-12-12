@@ -62,5 +62,5 @@
 - requirements: NFR-2
 - scope: scripts/check_provider_secrets.py, backend/tests/unit/test_provider_secrets.py, .env.example, pyproject.toml
 - gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, postgres-driver-import: python -c "import psycopg", provider-secrets: python scripts/check_provider_secrets.py, independent-review: pending
-- next: Verify TIGER_DATABASE_URL against Tiger Console connection details (including the newly rotated password and URL-encoding of reserved characters); then explicitly authorize another bounded network check. Redis remains unverified.
+- next: Rotate the Tiger Cloud password again, download fresh service credentials, update .env from that fresh source, then explicitly authorize one bounded network check.
 
