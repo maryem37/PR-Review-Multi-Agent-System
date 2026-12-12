@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-12T16:50:02.821Z"
+    "updated_at": "2026-12-12T17:06:22.239Z"
   },
   "policy": {
     "ponytail": "full",
@@ -187,6 +187,16 @@
       "status": "accepted",
       "source": "Maintainer task instruction, 2026-12-12",
       "recorded_at": "2026-12-12T11:41:11.097Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-c9606015",
+      "title": "Embedding provider remains injectable and unselected",
+      "text": "MEMORY-AUDIT defines a 256-dimensional injectable Embedder contract and uses only a deterministic fake in tests. No production embedding provider is selected or connected; evaluate a dedicated provider separately before implementation.",
+      "status": "accepted",
+      "source": "Maintainer MEMORY-AUDIT instruction, 2026-12-12",
+      "recorded_at": "2026-12-12T17:06:20.858Z",
       "paths": [],
       "tags": []
     }
@@ -2479,11 +2489,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-12T16:50:02.687Z",
+    "at": "2026-12-12T17:06:22.142Z",
     "revision": {
-      "commit": "917f42840783e6474b0f2aad4c887ec467dc7fb2",
+      "commit": "aa661221a6fd7a9409ec5354ccbc79e1c22c75f6",
       "dirty": true,
-      "source_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d"
+      "source_hash": "771e5aa32b74df400969f105e1d9f979417d7e4bb89a0fc313928597f7f1f84a"
     },
     "active_task": "MEMORY-AUDIT",
     "next_action": "Run the task pre-flight."

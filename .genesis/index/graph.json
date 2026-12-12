@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "ai_prev",
-  "revision": "917f42840783e6474b0f2aad4c887ec467dc7fb2",
-  "sourceHash": "78a6e2cf30dd6ff0fbc247d42a095ab83c3de8050944cb6fb372b6e88e12fb53",
+  "revision": "aa661221a6fd7a9409ec5354ccbc79e1c22c75f6",
+  "sourceHash": "ce21d344a159cac24eb32fdd7f0e4dfb14c598d44195040c74ad1bbf64349a3f",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -40,6 +40,26 @@
       "contentHash": "658b4fb8c776b4609325522e473cf6e4df5f43fd22c8a7710163d499e4723b63"
     },
     {
+      "id": "file:backend/app/events/__init__.py",
+      "type": "file",
+      "label": "backend/app/events/__init__.py",
+      "path": "backend/app/events/__init__.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "26e46d55fc6fae5ca080abf20ef0b0e021d38775996d3cc6d0181895363233ee"
+    },
+    {
+      "id": "file:backend/app/events/repository.py",
+      "type": "file",
+      "label": "backend/app/events/repository.py",
+      "path": "backend/app/events/repository.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "e35c9fd71cfac9c68417b5977af32e9c01c6fb1b9e69c0b5e72a0fd6af4dfefb"
+    },
+    {
       "id": "file:backend/app/main.py",
       "type": "file",
       "label": "backend/app/main.py",
@@ -48,6 +68,56 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "c58d59e828cbbc3501225146f4c1c3b9542c49c3bd247e22ab06e93f51af4f6a"
+    },
+    {
+      "id": "file:backend/app/memory/__init__.py",
+      "type": "file",
+      "label": "backend/app/memory/__init__.py",
+      "path": "backend/app/memory/__init__.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "c17949344b8632c8087723daa4d7e29510912f159d00d0cf6a740eca9586919c"
+    },
+    {
+      "id": "file:backend/app/memory/database.py",
+      "type": "file",
+      "label": "backend/app/memory/database.py",
+      "path": "backend/app/memory/database.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "52b4bc70cf6efd6efbbdcdee68d5a6b5afb7c2a62327a6fee3ee7bf80a3ed77c"
+    },
+    {
+      "id": "file:backend/app/memory/embeddings.py",
+      "type": "file",
+      "label": "backend/app/memory/embeddings.py",
+      "path": "backend/app/memory/embeddings.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "9ddf242065d78587637ceb7bebd347bd4bc3dda7344f5011b5382c780e2cd5c8"
+    },
+    {
+      "id": "file:backend/app/memory/repository.py",
+      "type": "file",
+      "label": "backend/app/memory/repository.py",
+      "path": "backend/app/memory/repository.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "8fd41a4a3d3d22161fae23664fc810df25ffd6bf0131d87ee9086b75d37ded02"
+    },
+    {
+      "id": "file:backend/app/memory/schema.py",
+      "type": "file",
+      "label": "backend/app/memory/schema.py",
+      "path": "backend/app/memory/schema.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "33cd9a33478540a4d742a1d32376dab92b4bcb4ed807432e73291387489aa193"
     },
     {
       "id": "file:backend/app/queue.py",
@@ -148,6 +218,16 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "f690148cedeecbceb4a5b404a36d489cc9eafeb4af0187c3beb311937fbf246a"
+    },
+    {
+      "id": "file:backend/tests/integration/test_memory_events.py",
+      "type": "file",
+      "label": "backend/tests/integration/test_memory_events.py",
+      "path": "backend/tests/integration/test_memory_events.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "89ee06eced7aad02bd8a3e601275a21341ebca41e5d06817e331199d98a8cf22"
     },
     {
       "id": "file:backend/tests/unit/test_aggregator.py",
@@ -1156,7 +1236,7 @@
     }
   ],
   "warnings": [
-    "Python AST unavailable: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
+    "Python AST unavailable: python3 failed"
   ],
   "stats": {
     "unresolvedCalls": 32
