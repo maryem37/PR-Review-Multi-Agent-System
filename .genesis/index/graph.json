@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "ai_prev",
-  "revision": "cf59cb191f7d3f3eda79b518a507e397ea22740a",
-  "sourceHash": "828ec1f9cd734fa8eee2a92f264139ff3b34a3634c7db3e480c8dfbd1777948d",
+  "revision": "917f42840783e6474b0f2aad4c887ec467dc7fb2",
+  "sourceHash": "78a6e2cf30dd6ff0fbc247d42a095ab83c3de8050944cb6fb372b6e88e12fb53",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -187,7 +187,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "5b971f4b7d4f6272ecee25f39dda5799fc9751238f2eb3f82cc6ee6eb9ca4ebe"
+      "contentHash": "5646897302e531fc6b54124f783fce198fedc0f50cae9af6a0d695402da65b49"
     },
     {
       "id": "file:backend/tests/unit/test_review_graph.py",
@@ -227,7 +227,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "b2528c57dcafbbd1bdceaf78db44583ac205aa5d6ed43b736b26a936ad6e1591"
+      "contentHash": "f84be941e621ab2046536ea7d747fb05726dc8feacc7b75e7776d07d1f3864a8"
     },
     {
       "id": "runtime:javascript:crypto",
@@ -1156,7 +1156,7 @@
     }
   ],
   "warnings": [
-    "Python AST unavailable: python3 failed"
+    "Python AST unavailable: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
   ],
   "stats": {
     "unresolvedCalls": 32

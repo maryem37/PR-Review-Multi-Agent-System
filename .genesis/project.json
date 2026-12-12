@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-12T12:40:48.597Z"
+    "updated_at": "2026-12-12T16:50:02.821Z"
   },
   "policy": {
     "ponytail": "full",
@@ -24,10 +24,10 @@
   },
   "lifecycle": {
     "phase": "build",
-    "status": "paused",
-    "active_task": "SERVICE-SECRETS",
+    "status": "active",
+    "active_task": "MEMORY-AUDIT",
     "blocker": null,
-    "next_action": "Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process."
+    "next_action": "Run the task pre-flight."
   },
   "commands": {},
   "workflow": {
@@ -248,6 +248,15 @@
       "source": "Maintainer report, 2026-12-12",
       "tags": [],
       "recorded_at": "2026-12-12T11:38:36.670Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-03e3f685",
+      "title": "pg8000 health rows may be lists",
+      "text": "pg8000 cursor.fetchone() can return list rows such as [1] as well as tuple rows such as (1,). Normalize with tuple(row) before comparing. Rows from fetchall() can be consumed by row[0] for either list or tuple. A health query result mismatch is reported as health_query.",
+      "source": "Maintainer bug report and local unit tests, 2026-12-12",
+      "tags": [],
+      "recorded_at": "2026-12-12T16:28:17.044Z",
       "paths": []
     }
   ],
@@ -612,7 +621,7 @@
     {
       "id": "MEMORY-AUDIT",
       "outcome": "Run hybrid retrieval and integration tests against real Tiger Cloud; persist audit and cost events with 30-day trace and code-chunk retention.",
-      "state": "queued",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -694,7 +703,39 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:20:13.155Z",
-      "updated_at": "2026-12-09T00:20:13.156Z"
+      "updated_at": "2026-12-09T00:20:13.156Z",
+      "base_manifest": {
+        ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
+        ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "README.md": "d5f101f8db33e56359ba711288633e207b2c2e35f2bc2c1968560033061385fa",
+        "SPEC.md": "6995c8771759be88137b5a4ea0d5158c58621cf48521d61f4445da14fa8c1de7",
+        "backend/app/__init__.py": "91604ed2eeef716c42156944eb18c5108a1c2c99a3a83557929c0fa0da204887",
+        "backend/app/config.py": "1c354d72729cbd31180a028926a26649f15fe1ab6a0b045f48129963e00de9f5",
+        "backend/app/main.py": "4399947361c746328633ac9c3691928e76573bf927d325b4cb63220c6a591ae6",
+        "backend/app/queue.py": "53ebef6ec2d6da082cff48c242a33fcb9fb63270a5776130b63e568a588dc5ff",
+        "backend/app/review/__init__.py": "998e417a0208efa93cf3f4d0f6bdbc75d1e60683a46d3a66c053e8d21c17a9d5",
+        "backend/app/review/agents.py": "86e87317d81ea075065552730f66986628534363fd8afdf82e7440747c4894ab",
+        "backend/app/review/aggregator.py": "ac996299e32fa9bf8514e1cda442a4486ebb3f966c68eeb0cdbeb1344747d6d5",
+        "backend/app/review/diffs.py": "436d518acdd42b12e99d6dabe8917287423429388e9a1442063dc87270f9fa6d",
+        "backend/app/review/graph.py": "a8f703ccbf0e7fed30a56eaab7bc4e6e9e684733e7184cad6e8a5297d2052bf4",
+        "backend/app/review/models.py": "d3aa4ec06dc64205636b82cf505ff3fe73a98c60592cc1946f2d5c5f11efc571",
+        "backend/app/webhooks.py": "259bc1a80158f5f51c1377dbc1a0c7cea191d973f226c4522ad417d4424fdd9a",
+        "backend/app/worker.py": "18952c6ce727c50b9021215d2ffdc1122c104b89f2e611155d54e348960db0cc",
+        "backend/tests/conftest.py": "3d8138f357975841466071711d1dcee701abcdbe2ed768199c01b4f7c1d36495",
+        "backend/tests/unit/test_aggregator.py": "355e430f3eb8744ce91bb0a33df2af223997d0d6dd1c3bf8a1929cc84169095d",
+        "backend/tests/unit/test_config.py": "8d5b6f6e8c011462523411e0eaa0de604199bbdd0b149719c562d4a82dcc8e0a",
+        "backend/tests/unit/test_idempotency.py": "af2f52d611b4b093d5f003d8e10d391f591bec05896544d9779c5a1d1a1a6244",
+        "backend/tests/unit/test_provider_secrets.py": "168658004721d1c30c1cc8968b8d8da77dcb00dfae83a92c5e2708d0f8d775ee",
+        "backend/tests/unit/test_review_graph.py": "15d62714b6862bf3dca947b6750bf36e261afbd9b10a152db12c84c5565575b9",
+        "backend/tests/unit/test_severity.py": "15ccc7806a89c5e97b0b2af03e1ed67085b4b3fb29be97f9636bc68ed11ef17c",
+        "backend/tests/unit/test_webhooks.py": "7f4a49293bdf0c2d4e320f56b9fdd8cdbaf1a68afaed5977572b97f3454b809e",
+        "frontend/package.json": "c2b87ca3aba64e3fc9fba4f71fbe1b7742375d6dcc4d9a05fd7d777c8cdb28dd",
+        "pyproject.toml": "306515f2247641d494df2770988b85d9a8259748e9bfb7472c9bf4b0912c599b",
+        "railway.toml": "9555d987110704ba0279ebb4bbe7d59d7f87c5de080ad501a8197e77c69b0259",
+        "scripts/check_provider_secrets.py": "e3e71b7e9847d6403563614d2a6c2d5bb09bb8a6a5551d5ec2e150f8908621ba"
+      }
     },
     {
       "id": "HUMAN-APPROVAL",
@@ -851,7 +892,7 @@
     {
       "id": "SERVICE-SECRETS",
       "outcome": "Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only pg8000 for the authenticated Tiger Cloud PostgreSQL connection check.",
-      "state": "paused",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -895,11 +936,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/SERVICE-SECRETS-provider-config-tests-f0d85d0d-d998-4633-9b82-0cb8474be449.json",
-            "hash": "abb4c4284f6f0f3d2b3bd70f75a85c03b159ae3bf008a262efa061dec76079af",
-            "source_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+            "path": ".genesis/evidence/SERVICE-SECRETS-provider-config-tests-b25acff9-5e16-4fb5-b697-c9acc60901d1.json",
+            "hash": "3ee138d08f78d55e2cef19d7a58d8780cfaf5f4dbc8a2f47e7109acfa3e07bad",
+            "source_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d",
             "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
-            "observed_at": "2026-12-12T12:25:51.439Z"
+            "observed_at": "2026-12-12T16:47:54.912Z"
           }
         },
         {
@@ -909,11 +950,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/SERVICE-SECRETS-postgres-driver-import-9232080b-836a-451c-818f-594338fcd643.json",
-            "hash": "605cbb3a6768890ddac120313caa547f4fc58cc6c54d16a47df5a6daf2b0e724",
-            "source_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+            "path": ".genesis/evidence/SERVICE-SECRETS-postgres-driver-import-747599fb-907e-4269-88d1-95f592ac7439.json",
+            "hash": "c2288646e0f75360b54d97093aa5c3c811d31232d2fd6258b55d8a4157be0133",
+            "source_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d",
             "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
-            "observed_at": "2026-12-12T12:25:54.400Z"
+            "observed_at": "2026-12-12T16:47:57.078Z"
           }
         },
         {
@@ -921,13 +962,13 @@
           "kind": "runtime",
           "command": "python scripts/check_provider_secrets.py",
           "mandatory": true,
-          "status": "fail",
+          "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/SERVICE-SECRETS-provider-secrets-c08b44ca-5ae7-4b91-a9a2-c3312ceccf56.json",
-            "hash": "669b94376cd637db0d1e7ebfe69a6e72b78a57539bf4eae09336d2a9b480b793",
-            "source_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+            "path": ".genesis/evidence/SERVICE-SECRETS-provider-secrets-72dbb9f6-70ed-420a-93b2-4967bd78961f.json",
+            "hash": "1e22290d662087f21d3370c98126b241d83e087e68ce047c0d032b7c28766d66",
+            "source_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d",
             "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
-            "observed_at": "2026-12-12T12:25:58.554Z"
+            "observed_at": "2026-12-12T16:48:00.325Z"
           },
           "max_age": 300
         },
@@ -936,8 +977,14 @@
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/SERVICE-SECRETS-independent-review-a211aee1-5e91-4922-9e1c-ae4ce82efbcc.json",
+            "hash": "ad6a4da2e4224ce8fe44fb85b6b5ed8fcc12b056ff5da7562236b457d4256963",
+            "source_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d",
+            "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+            "observed_at": "2026-12-12T16:50:00.784Z"
+          }
         }
       ],
       "next_action": "Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process.",
@@ -951,7 +998,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:34:20.683Z",
-      "updated_at": "2026-12-12T11:42:30.334Z",
+      "updated_at": "2026-12-12T16:50:02.083Z",
       "base_manifest": {
         ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
         ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
@@ -1165,6 +1212,42 @@
       "task": "SERVICE-SECRETS",
       "human": null,
       "reason": null,
+      "revision": null
+    },
+    {
+      "id": "decb99ea-eb0c-4cd1-9f22-23aa4a85851b",
+      "at": "2026-12-12T16:26:14.360Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "d4a66dd7-dee8-4f1e-80ea-5585367ec933",
+      "at": "2026-12-12T16:28:23.478Z",
+      "action": "pause",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "06564169-d00c-4054-9817-744c7fdbb988",
+      "at": "2026-12-12T16:38:23.098Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "a211aee1-5e91-4922-9e1c-ae4ce82efbcc",
+      "at": "2026-12-12T16:50:00.784Z",
+      "action": "approve",
+      "task": "SERVICE-SECRETS",
+      "human": "mariem",
+      "reason": "Diff examiné : reçu runtime conforme au scénario, correctif fetchone liste/tuple, catégorie health_query, tests, aucun secret affiché ni suivi par git",
       "revision": null
     }
   ],
@@ -2016,6 +2099,326 @@
       "cost": null,
       "stop_reason": "command-failed",
       "ended_at": "2026-12-12T12:25:58.554Z"
+    },
+    {
+      "id": "f72ae853-ffe2-4821-8418-25cb733eb648",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 18824,
+      "child_pid": 23652,
+      "started_at": "2026-12-12T16:38:24.140Z",
+      "status": "passed",
+      "before_hash": "7ca4361133c3ed272eb749cdc82a28b3480a010fd5df384c10a6b91a99d25d5f",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:38:37.396Z"
+    },
+    {
+      "id": "760f8382-89c8-482e-8c82-3e5147ce8e35",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -c \"import pg8000\"",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 18824,
+      "child_pid": 21060,
+      "started_at": "2026-12-12T16:38:39.677Z",
+      "status": "passed",
+      "before_hash": "7ca4361133c3ed272eb749cdc82a28b3480a010fd5df384c10a6b91a99d25d5f",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:38:41.878Z"
+    },
+    {
+      "id": "9c11de17-386a-44a7-9fcd-7582d18d9c58",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 18824,
+      "child_pid": 20756,
+      "started_at": "2026-12-12T16:38:43.006Z",
+      "status": "failed",
+      "before_hash": "7ca4361133c3ed272eb749cdc82a28b3480a010fd5df384c10a6b91a99d25d5f",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "runtime-identity",
+      "ended_at": "2026-12-12T16:38:46.359Z"
+    },
+    {
+      "id": "c9c88592-459e-4ea4-8326-b3047f5956f1",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 27276,
+      "child_pid": 14828,
+      "started_at": "2026-12-12T16:42:16.813Z",
+      "status": "failed",
+      "before_hash": "7ce847543e4014c233ff461a087da4b91acf6bda08d911cda62c8b202f861162",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "source-mutated",
+      "ended_at": "2026-12-12T16:42:31.556Z"
+    },
+    {
+      "id": "f68751af-c6ad-4e8d-b466-779892337c1d",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 23252,
+      "child_pid": 11320,
+      "started_at": "2026-12-12T16:43:41.033Z",
+      "status": "passed",
+      "before_hash": "e9dc8fdfd54dd32ba52b8b33a6b7afb4990a076d2cfb35ca93ad51a02b1ad93d",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:43:46.818Z"
+    },
+    {
+      "id": "09a5e09b-4efc-432d-a00e-ba0ecc2493cf",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -c \"import pg8000\"",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 23252,
+      "child_pid": 22388,
+      "started_at": "2026-12-12T16:43:48.141Z",
+      "status": "passed",
+      "before_hash": "e9dc8fdfd54dd32ba52b8b33a6b7afb4990a076d2cfb35ca93ad51a02b1ad93d",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:43:49.978Z"
+    },
+    {
+      "id": "bed8831b-472f-4adf-8d3e-a6bdf003f7be",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 23252,
+      "child_pid": 26256,
+      "started_at": "2026-12-12T16:43:51.089Z",
+      "status": "failed",
+      "before_hash": "e9dc8fdfd54dd32ba52b8b33a6b7afb4990a076d2cfb35ca93ad51a02b1ad93d",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "runtime-identity",
+      "ended_at": "2026-12-12T16:43:54.440Z"
+    },
+    {
+      "id": "b25acff9-5e16-4fb5-b697-c9acc60901d1",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 412,
+      "child_pid": 19884,
+      "started_at": "2026-12-12T16:47:47.658Z",
+      "status": "passed",
+      "before_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:47:54.912Z"
+    },
+    {
+      "id": "747599fb-907e-4269-88d1-95f592ac7439",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -c \"import pg8000\"",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 412,
+      "child_pid": 27276,
+      "started_at": "2026-12-12T16:47:55.714Z",
+      "status": "passed",
+      "before_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:47:57.078Z"
+    },
+    {
+      "id": "72dbb9f6-70ed-420a-93b2-4967bd78961f",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 412,
+      "child_pid": 16492,
+      "started_at": "2026-12-12T16:47:57.889Z",
+      "status": "passed",
+      "before_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T16:48:00.325Z"
     }
   ],
   "authorizations": [
@@ -2076,14 +2479,14 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-12T12:40:48.339Z",
+    "at": "2026-12-12T16:50:02.687Z",
     "revision": {
-      "commit": "cf59cb191f7d3f3eda79b518a507e397ea22740a",
-      "dirty": false,
-      "source_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81"
+      "commit": "917f42840783e6474b0f2aad4c887ec467dc7fb2",
+      "dirty": true,
+      "source_hash": "25cd2498ebf3db65c3f745195173ca20df5ab12a88eb43039c0f9ed53dfc312d"
     },
-    "active_task": "SERVICE-SECRETS",
-    "next_action": "Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process."
+    "active_task": "MEMORY-AUDIT",
+    "next_action": "Run the task pre-flight."
   },
   "legacy": null
 }

@@ -26,10 +26,17 @@ REQUIRED_VARIABLES = (
     "GITHUB_TEST_REPOSITORY",
 )
 REQUIRED_EXTENSIONS = ("vector", "vectorscale", "timescaledb")
+PROVIDER_RUNTIME_ENVIRONMENT = (
+    "credentials configured outside the repository in local or hosted secret settings"
+)
 _REPOSITORY_NAME = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 
 
 class _URLSchemeError(ValueError):
+    pass
+
+
+class _HealthQueryError(RuntimeError):
     pass
 
 
@@ -58,6 +65,8 @@ def _failure_category(error: Exception) -> str:
 
     if any(isinstance(item, _URLSchemeError) for item in chain):
         return "url_scheme"
+    if any(isinstance(item, _HealthQueryError) for item in chain):
+        return "health_query"
     if any(state.startswith("28") for state in sqlstates) or any(
         marker in names for marker in ("authentication", "invalidpassword", "noauth", "wrongpass")
     ) or any(
@@ -104,8 +113,9 @@ def _check_tiger_cloud(database_url: str) -> tuple[tuple[str, ...], Exception | 
         cursor = connection.cursor()
         try:
             cursor.execute("SELECT 1")
-            if cursor.fetchone() != (1,):
-                raise RuntimeError("Tiger Cloud health query failed")
+            row = cursor.fetchone()
+            if row is None or tuple(row) != (1,):
+                raise _HealthQueryError("Tiger Cloud health query failed")
             try:
                 cursor.execute(
                     "SELECT name FROM pg_available_extensions "
@@ -205,6 +215,8 @@ def check_provider_secrets(environ: Mapping[str, str] | None = None) -> int:
         json.dumps(
             {
                 "build": "pr-review-agent/0.1.0",
+                "environment": PROVIDER_RUNTIME_ENVIRONMENT,
+                "endpoint": "provider-connectivity",
                 "checks": checks,
                 "source_hash": os.environ.get("GENESIS_SOURCE_HASH", ""),
             }

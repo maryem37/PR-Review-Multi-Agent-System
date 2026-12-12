@@ -34,7 +34,7 @@
 
 ### MEMORY-AUDIT — Run hybrid retrieval and integration tests against real Tiger Cloud; persist audit and cost events with 30-day trace and code-chunk retention.
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-9, FR-10, NFR-4, NFR-5, NFR-6, AC-6, AC-10, FR-13, NFR-8, AC-13
 - scope: backend/app/memory/, backend/app/events/, backend/migrations/, backend/tests/integration/test_memory_events.py
 - gates: memory-tests: python -m pytest backend/tests/integration/test_memory_events.py, independent-review: pending
@@ -58,9 +58,9 @@
 
 ### SERVICE-SECRETS — Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only pg8000 for the authenticated Tiger Cloud PostgreSQL connection check.
 
-- state/risk: paused / medium
+- state/risk: done / medium
 - requirements: NFR-2
 - scope: scripts/check_provider_secrets.py, backend/tests/unit/test_provider_secrets.py, .env.example, pyproject.toml
-- gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, postgres-driver-import: python -c "import pg8000", provider-secrets: python scripts/check_provider_secrets.py, independent-review: pending
+- gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, postgres-driver-import: python -c "import pg8000", provider-secrets: python scripts/check_provider_secrets.py, independent-review: pass
 - next: Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process.
 
