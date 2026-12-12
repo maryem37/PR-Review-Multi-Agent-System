@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-12T17:06:22.239Z"
+    "updated_at": "2026-12-12T17:34:27.126Z"
   },
   "policy": {
     "ponytail": "full",
@@ -2489,11 +2489,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-12T17:06:22.142Z",
+    "at": "2026-12-12T17:34:27.000Z",
     "revision": {
-      "commit": "aa661221a6fd7a9409ec5354ccbc79e1c22c75f6",
-      "dirty": true,
-      "source_hash": "771e5aa32b74df400969f105e1d9f979417d7e4bb89a0fc313928597f7f1f84a"
+      "commit": "63ed6cf4667195a991072f2d9b600ed3c38540ad",
+      "dirty": false,
+      "source_hash": "1066569932f9794f70665dc826793edd5b79afcc6356f097abcbfc33900e23de"
     },
     "active_task": "MEMORY-AUDIT",
     "next_action": "Run the task pre-flight."

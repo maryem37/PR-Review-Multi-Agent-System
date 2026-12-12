@@ -19,7 +19,7 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: 6f9bd107e0ba34c5f7a8c510645857d4186d10923cc3201a27b8e1b6982d8cc5. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: b04cb6b1438983c2b7b248a23fd70699eba26dffb10a8c80379f7824868922dc. Use --since only after receiving that full packet; kickoff is not the packet.
 - DECISION-c42f17df: Latency severity and code chunk retention
 - KNOWLEDGE-54b1aa54: Tiger and Redis manual connectivity verified
 - DECISION-bed3d24d: Provider check uses pure-Python PostgreSQL TLS and Redis TLS
