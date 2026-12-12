@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-12T10:52:47.920Z"
+    "updated_at": "2026-12-12T12:26:59.405Z"
   },
   "policy": {
     "ponytail": "full",
@@ -24,10 +24,10 @@
   },
   "lifecycle": {
     "phase": "build",
-    "status": "blocked",
+    "status": "paused",
     "active_task": "SERVICE-SECRETS",
-    "blocker": "The current local TIGER_DATABASE_URL and downloaded Tiger credentials still contain the Tiger password previously exposed in chat. No network check was run.",
-    "next_action": "Rotate the Tiger Cloud password again, download fresh service credentials, update .env from that fresh source, then explicitly authorize one bounded network check."
+    "blocker": null,
+    "next_action": "Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process."
   },
   "commands": {},
   "workflow": {
@@ -74,14 +74,14 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-09T19:32:04.180Z",
-      "source_hash": "556331873b094086242763377c2be18fa445c11e49ba8651104e70ce458ea39c"
+      "at": "2026-12-12T12:25:35.664Z",
+      "source_hash": "03d65352806108de3840b2b0fba62729c886f2ff069f0ff8af61e6d89b034718"
     },
     "plan_approval": {
-      "human": "User",
-      "reason": "User explicitly approved the revised SERVICE-SECRETS plan in chat on 2026-12-09.",
-      "at": "2026-12-09T19:40:58.003Z",
-      "source_hash": "556331873b094086242763377c2be18fa445c11e49ba8651104e70ce458ea39c"
+      "human": "mariem",
+      "reason": "Revised SERVICE-SECRETS: pg8000 driver gate only",
+      "at": "2026-12-12T12:25:36.746Z",
+      "source_hash": "03d65352806108de3840b2b0fba62729c886f2ff069f0ff8af61e6d89b034718"
     }
   },
   "artifacts": [
@@ -179,6 +179,16 @@
       "recorded_at": "2026-12-09T00:28:42.981Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-bed3d24d",
+      "title": "Provider check uses pure-Python PostgreSQL TLS and Redis TLS",
+      "text": "SERVICE-SECRETS checks Tiger Cloud through pg8000 with a certificate-verifying SSL context; it requires Redis URLs to use rediss://. It runs both provider checks independently and reports only fixed failure categories.",
+      "status": "accepted",
+      "source": "Maintainer task instruction, 2026-12-12",
+      "recorded_at": "2026-12-12T11:41:11.097Z",
+      "paths": [],
+      "tags": []
     }
   ],
   "knowledge": [
@@ -220,6 +230,24 @@
       "source": "Local metadata comparison of Tiger credential files, 2026-12-11",
       "tags": [],
       "recorded_at": "2026-12-11T21:55:23.701Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-b09df25a",
+      "title": "Suppress provider library endpoint logs",
+      "text": "ARQ emitted endpoint-bearing log lines during the failed Redis check. The checker now suppresses dependency logging around the Redis ping, and a unit test verifies that endpoint and exception details do not escape. Do not commit or push the raw stderr from that attempt.",
+      "source": "Authorized SERVICE-SECRETS run and follow-up unit test, 2026-12-12",
+      "tags": [],
+      "recorded_at": "2026-12-12T11:21:52.042Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-54b1aa54",
+      "title": "Tiger and Redis manual connectivity verified",
+      "text": "The maintainer reports manual Tiger Cloud and Upstash Redis connectivity with current .env credentials, and confirms vector, vectorscale, and timescaledb are available. The prior automated blocker was local Windows Application Control blocking psycopg's pq DLL and REDIS_URL using redis://; the maintainer says REDIS_URL has been corrected to rediss://. Automated gate proof is still required.",
+      "source": "Maintainer report, 2026-12-12",
+      "tags": [],
+      "recorded_at": "2026-12-12T11:38:36.670Z",
       "paths": []
     }
   ],
@@ -822,8 +850,8 @@
     },
     {
       "id": "SERVICE-SECRETS",
-      "outcome": "Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only psycopg[binary]>=3.3,<4 for the authenticated Tiger Cloud PostgreSQL connection check.",
-      "state": "blocked",
+      "outcome": "Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only pg8000 for the authenticated Tiger Cloud PostgreSQL connection check.",
+      "state": "paused",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -867,25 +895,25 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/SERVICE-SECRETS-provider-config-tests-3e24d75e-42d2-4414-a88e-2cdc07d8bee0.json",
-            "hash": "ba0c61bf78288059b98137f3e440d603734ceb66d2a355e44d329b68233499ea",
-            "source_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
-            "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
-            "observed_at": "2026-12-09T19:48:35.580Z"
+            "path": ".genesis/evidence/SERVICE-SECRETS-provider-config-tests-f0d85d0d-d998-4633-9b82-0cb8474be449.json",
+            "hash": "abb4c4284f6f0f3d2b3bd70f75a85c03b159ae3bf008a262efa061dec76079af",
+            "source_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+            "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+            "observed_at": "2026-12-12T12:25:51.439Z"
           }
         },
         {
           "id": "postgres-driver-import",
           "kind": "command",
-          "command": "python -c \"import psycopg\"",
+          "command": "python -c \"import pg8000\"",
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/SERVICE-SECRETS-postgres-driver-import-62d1b050-32a9-4109-9e5d-390bd7eb34b2.json",
-            "hash": "6c3ff582daab931aea7a9111c1b35741e2de1cc45f589f757a1b49229a7b4635",
-            "source_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
-            "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
-            "observed_at": "2026-12-09T19:48:40.238Z"
+            "path": ".genesis/evidence/SERVICE-SECRETS-postgres-driver-import-9232080b-836a-451c-818f-594338fcd643.json",
+            "hash": "605cbb3a6768890ddac120313caa547f4fc58cc6c54d16a47df5a6daf2b0e724",
+            "source_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+            "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+            "observed_at": "2026-12-12T12:25:54.400Z"
           }
         },
         {
@@ -895,11 +923,11 @@
           "mandatory": true,
           "status": "fail",
           "evidence": {
-            "path": ".genesis/evidence/SERVICE-SECRETS-provider-secrets-2008489c-ac44-4c5e-a853-da696b89b6aa.json",
-            "hash": "74da225e01b76e6c38434316250559e1bbe65313283657ad7798b7169cf62e79",
-            "source_hash": "6f065ca85685e32ed00022d97ae4c8019ed8be337542effb081cc2251757f5e4",
-            "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
-            "observed_at": "2026-12-09T19:48:45.649Z"
+            "path": ".genesis/evidence/SERVICE-SECRETS-provider-secrets-c08b44ca-5ae7-4b91-a9a2-c3312ceccf56.json",
+            "hash": "669b94376cd637db0d1e7ebfe69a6e72b78a57539bf4eae09336d2a9b480b793",
+            "source_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+            "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+            "observed_at": "2026-12-12T12:25:58.554Z"
           },
           "max_age": 300
         },
@@ -912,16 +940,18 @@
           "evidence": null
         }
       ],
-      "next_action": "Rotate the Tiger Cloud password again, download fresh service credentials, update .env from that fresh source, then explicitly authorize one bounded network check.",
-      "blocker": "The current local TIGER_DATABASE_URL and downloaded Tiger credentials still contain the Tiger password previously exposed in chat. No network check was run.",
+      "next_action": "Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process.",
+      "blocker": null,
       "notes": [
         "pyproject.toml is in SERVICE-SECRETS scope only to declare psycopg[binary]>=3.3,<4, the PostgreSQL driver required to authenticate to Tiger Cloud and run a read-only connectivity check.",
-        "The postgres-driver-import gate proves that the declared driver is installed before the provider connectivity gate runs."
+        "The postgres-driver-import gate proves that the declared driver is installed before the provider connectivity gate runs.",
+        "Maintainer reports manual Tiger, Redis TLS and all three extensions work; psycopg was blocked by Windows Application Control and REDIS_URL was corrected. Implementation and offline tests now use pg8000/TLS and rediss://.",
+        "Genesis CLI exposes plan reopen/add but no operation to edit a gate on an existing task; plan reopen also refuses while a task is active. Do not edit Genesis state directly."
       ],
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:34:20.683Z",
-      "updated_at": "2026-12-11T21:55:31.844Z",
+      "updated_at": "2026-12-12T11:42:30.334Z",
       "base_manifest": {
         ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
         ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
@@ -1078,6 +1108,60 @@
       "id": "1d45fb6f-23a2-4e7f-89ef-1c02330f6bba",
       "at": "2026-12-11T21:55:28.233Z",
       "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "6f9805f8-6e94-423d-9e84-7cd607c1a017",
+      "at": "2026-12-12T11:14:45.400Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "16dcea07-a56d-4653-8646-3dc69e6e3dcb",
+      "at": "2026-12-12T11:21:53.366Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "5023a7cc-b220-4584-9c06-d8fbecef582d",
+      "at": "2026-12-12T11:38:38.800Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "d2f9d771-59e7-4d5f-b542-6bce083feb4b",
+      "at": "2026-12-12T11:44:41.907Z",
+      "action": "pause",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "4a9d27f2-844c-4569-8075-2a7c00dea92d",
+      "at": "2026-12-12T12:25:45.017Z",
+      "action": "resume",
+      "task": "SERVICE-SECRETS",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "1b47e262-025f-49d7-a55b-5a4f77ed91f0",
+      "at": "2026-12-12T12:26:41.571Z",
+      "action": "pause",
       "task": "SERVICE-SECRETS",
       "human": null,
       "reason": null,
@@ -1768,6 +1852,170 @@
       "stderr": "Tiger Cloud connectivity check failed; credentials and connection details were not printed.\r\n",
       "exit_code": 1,
       "after_hash": "5d3f2d090ac3825a4bda1ba59c47c480d9f4b9ca2cfcc615c9822702f82687d3"
+    },
+    {
+      "id": "bc3550f7-07f5-4696-a279-8deffb5f528b",
+      "task": "SERVICE-SECRETS",
+      "kind": "worker",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 599992,
+      "authorization": "service-secrets-dual-connectivity-20261212",
+      "pid": 22784,
+      "child_pid": 29580,
+      "started_at": "2026-12-12T11:19:01.163Z",
+      "status": "failed",
+      "before_hash": "0d0ce3d0027dfe00e36b0fad0095226120feae730efecfbf78e148a258d3cbf5",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "98ac11f3ce1cf7d280726a701545419c570081fa3e9fac4ffbb11d1a0ae498cd",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "9dfe7e98ba276718e8b3294c74aeb66194dca5b6372a82948f675fce0984bdf2",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-12-12T11:19:09.605Z",
+      "stdout": "{\"build\": \"pr-review-agent/0.1.0\", \"checks\": {\"tiger_cloud\": {\"status\": \"failed\", \"category\": \"other\"}, \"redis\": {\"status\": \"failed\", \"category\": \"other\"}, \"extensions\": {\"status\": \"not_checked\", \"required\": [\"vector\", \"vectorscale\", \"timescaledb\"], \"available\": [], \"missing\": []}}, \"source_hash\": \"0d0ce3d0027dfe00e36b0fad0095226120feae730efecfbf78e148a258d3cbf5\"}\r\n",
+      "stderr": "redis connection error deciding-muskrat-252439.[host redacted]:6379 ConnectionError Error 13 connecting to deciding-muskrat-252439.[host redacted]:6379. Access is denied., 5 retries remaining...\r\nredis connection error deciding-muskrat-252439.[host redacted]:6379 ConnectionError Error 13 connecting to deciding-muskrat-252439.[host redacted]:6379. Access is denied., 4 retries remaining...\r\nredis connection error deciding-muskrat-252439.[host redacted]:6379 ConnectionError Error 13 connecting to deciding-muskrat-252439.[host redacted]:6379. Access is denied., 3 retries remaining...\r\nredis connection error deciding-muskrat-252439.[host redacted]:6379 ConnectionError Error 13 connecting to deciding-muskrat-252439.[host redacted]:6379. Access is denied., 2 retries remaining...\r\nredis connection error deciding-muskrat-252439.[host redacted]:6379 ConnectionError Error 13 connecting to deciding-muskrat-252439.[host redacted]:6379. Access is denied., 1 retries remaining...\r\n",
+      "exit_code": 1,
+      "after_hash": "0d0ce3d0027dfe00e36b0fad0095226120feae730efecfbf78e148a258d3cbf5"
+    },
+    {
+      "id": "a869b1c3-78a1-4d01-a8f8-83a04857e8fa",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 25204,
+      "child_pid": 23288,
+      "started_at": "2026-12-12T11:44:38.873Z",
+      "status": "failed",
+      "before_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "operator-stop",
+      "ended_at": "2026-12-12T11:44:45.201Z"
+    },
+    {
+      "id": "f0d85d0d-d998-4633-9b82-0cb8474be449",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 21092,
+      "child_pid": 17708,
+      "started_at": "2026-12-12T12:25:45.847Z",
+      "status": "passed",
+      "before_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T12:25:51.438Z"
+    },
+    {
+      "id": "9232080b-836a-451c-818f-594338fcd643",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python -c \"import pg8000\"",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 21092,
+      "child_pid": 28724,
+      "started_at": "2026-12-12T12:25:52.587Z",
+      "status": "passed",
+      "before_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T12:25:54.400Z"
+    },
+    {
+      "id": "c08b44ca-5ae7-4b91-a9a2-c3312ceccf56",
+      "task": "SERVICE-SECRETS",
+      "kind": "gate",
+      "command": "python scripts/check_provider_secrets.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 21092,
+      "child_pid": 22092,
+      "started_at": "2026-12-12T12:25:55.460Z",
+      "status": "failed",
+      "before_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81",
+      "config_hash": "412c6b2e904923927c136132065867e0140e4aae483cbccf5cc5d5d030e04a50",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba",
+          "REDIS_URL": "f8df48e91f0a905940289ddf2b940fd3865cdc2edd898f4b95e0bee5a8299bc9",
+          "MODEL_API_KEY": "354b3294b03d25850dfef38cadbb2bd108b4ab436bb2a8fbf2b1f472a00aab0a",
+          "GITHUB_APP_ID": "cf26bd3c0c53f6e7b4f7a27c6520f7d6224acdf81a25bf5d02d28facd869776d",
+          "GITHUB_APP_PRIVATE_KEY": "d5959abdf66ed8517d3b8495613096d8c66814a9e4d173d4937626395682fea3",
+          "GITHUB_WEBHOOK_SECRET": "be7cf8f9463dac6979d341f1e8b7a110c739659e290b5daa45214cb673c88b75",
+          "GITHUB_TEST_REPOSITORY": "392073eda7a6c0f41f22217f83e8e37f027ba3c3a33b3d123123e88612b23fa1"
+        }
+      },
+      "cost": null,
+      "stop_reason": "command-failed",
+      "ended_at": "2026-12-12T12:25:58.554Z"
     }
   ],
   "authorizations": [
@@ -1809,20 +2057,33 @@
       "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
       "created_at": "2026-12-11T01:24:27.771Z",
       "revoked_at": "2026-12-11T01:25:25.698Z"
+    },
+    {
+      "id": "service-secrets-dual-connectivity-20261212",
+      "task": "SERVICE-SECRETS",
+      "command": "python scripts/check_provider_secrets.py",
+      "human": "maryem37",
+      "reason": "User explicitly authorized one gate run to test Tiger Cloud and Redis independently; check extensions if Tiger connects; use process-only .env loading and redact all details.",
+      "expires_at": "2026-12-12T11:40:00.000Z",
+      "timeout": 600000,
+      "status": "revoked",
+      "config_hash": "f709fbb4f4b40010fd74f0e8888cf0b2500f786339bd2961cbf3d339b44773cd",
+      "created_at": "2026-12-12T11:18:51.572Z",
+      "revoked_at": "2026-12-12T11:22:34.707Z"
     }
   ],
   "experiments": [],
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-12T10:52:47.652Z",
+    "at": "2026-12-12T12:26:59.141Z",
     "revision": {
-      "commit": "2e35a7f97978339809206ac5b3ff9f68feeb2bf6",
-      "dirty": false,
-      "source_hash": "5d3f2d090ac3825a4bda1ba59c47c480d9f4b9ca2cfcc615c9822702f82687d3"
+      "commit": "a133975069f70641cfc23a7cf6933e986b289e1a",
+      "dirty": true,
+      "source_hash": "bb231eb4247341f3331985f0691ddcdb5a1b5599ed14c80fd9ee082e865a4a81"
     },
     "active_task": "SERVICE-SECRETS",
-    "next_action": "Rotate the Tiger Cloud password again, download fresh service credentials, update .env from that fresh source, then explicitly authorize one bounded network check."
+    "next_action": "Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process."
   },
   "legacy": null
 }

@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: User at 2026-12-09T19:40:58.003Z
+- plan approval: mariem at 2026-12-12T12:25:36.746Z
 
 ## Tasks
 
@@ -56,11 +56,11 @@
 - gates: github-tests: python -m pytest backend/tests/integration/test_github_review.py, live-pr: python scripts/check_live_pr.py --max-seconds 300, independent-review: pending
 - next: Run the task pre-flight.
 
-### SERVICE-SECRETS — Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only psycopg[binary]>=3.3,<4 for the authenticated Tiger Cloud PostgreSQL connection check.
+### SERVICE-SECRETS — Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only pg8000 for the authenticated Tiger Cloud PostgreSQL connection check.
 
-- state/risk: blocked / medium
+- state/risk: paused / medium
 - requirements: NFR-2
 - scope: scripts/check_provider_secrets.py, backend/tests/unit/test_provider_secrets.py, .env.example, pyproject.toml
-- gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, postgres-driver-import: python -c "import psycopg", provider-secrets: python scripts/check_provider_secrets.py, independent-review: pending
-- next: Rotate the Tiger Cloud password again, download fresh service credentials, update .env from that fresh source, then explicitly authorize one bounded network check.
+- gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, postgres-driver-import: python -c "import pg8000", provider-secrets: python scripts/check_provider_secrets.py, independent-review: pending
+- next: Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process.
 
