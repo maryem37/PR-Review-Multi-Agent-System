@@ -26,7 +26,7 @@ def append_event(
                    (occurred_at, repository, review_id, pull_request_number,
                     event_type, agent_type, provider, model,
                     input_tokens, output_tokens, cost_usd)
-               VALUES (COALESCE(%s, clock_timestamp()), %s, %s, %s,
+               VALUES (COALESCE(%s::timestamptz, clock_timestamp()), %s, %s, %s,
                        %s, %s, %s, %s, %s, %s, %s)
                RETURNING event_id""",
             (
@@ -56,7 +56,7 @@ def monthly_cost(connection, *, repository: str, month_start: datetime) -> Decim
         cursor.execute(
             """SELECT COALESCE(sum(total_cost_usd), 0)
                FROM agent_event_cost_monthly
-               WHERE month_start = %s AND repository = %s""",
+               WHERE month_start = %s::timestamptz AND repository = %s""",
             (month_start, repository),
         )
         row = cursor.fetchone()

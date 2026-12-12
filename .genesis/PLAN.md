@@ -37,7 +37,7 @@
 - state/risk: active / medium
 - requirements: FR-9, FR-10, NFR-4, NFR-5, NFR-6, AC-6, AC-10, FR-13, NFR-8, AC-13
 - scope: backend/app/memory/, backend/app/events/, backend/migrations/, backend/tests/integration/test_memory_events.py
-- gates: memory-tests: python -m pytest backend/tests/integration/test_memory_events.py, independent-review: pending
+- gates: memory-tests: python -m pytest backend/tests/integration/test_memory_events.py, independent-review: pass
 - next: Run the task pre-flight.
 
 ### HUMAN-APPROVAL — Route low-confidence or critical reviews into an auditable approval queue with approve and reject actions

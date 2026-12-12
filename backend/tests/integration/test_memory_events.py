@@ -8,7 +8,7 @@ from uuid import uuid4
 import pytest
 
 from backend.app.events.repository import append_event, monthly_cost
-from backend.app.memory.database import connect_tiger, safe_database_category
+from backend.app.memory.database import connect_tiger, safe_database_diagnostic
 from backend.app.memory.repository import search_code_chunks, upsert_code_chunk
 from backend.app.memory.schema import apply_memory_schema, quote_schema
 from backend.app.memory.embeddings import VECTOR_DIMENSIONS
@@ -29,11 +29,65 @@ def test_fake_embedder_is_deterministic_and_256_dimensional() -> None:
     assert first == embedder.embed("fixed test input")
 
 
+def _execute_autocommit(connection, cursor, statement: str, parameters: tuple) -> None:
+    connection.commit()
+    previous_autocommit = connection.autocommit
+    connection.autocommit = True
+    try:
+        cursor.execute(statement, parameters)
+    finally:
+        connection.autocommit = previous_autocommit
+
+
+def test_execute_autocommit_restores_mode_after_success() -> None:
+    class Connection:
+        autocommit = False
+
+        def commit(self) -> None:
+            pass
+
+    class Cursor:
+        def __init__(self, connection) -> None:
+            self.connection = connection
+
+        def execute(self, statement, parameters) -> None:
+            assert self.connection.autocommit is True
+
+    connection = Connection()
+    _execute_autocommit(connection, Cursor(connection), "CALL test()", ())
+
+    assert connection.autocommit is False
+
+
+def test_execute_autocommit_restores_mode_after_error() -> None:
+    class Connection:
+        autocommit = False
+
+        def commit(self) -> None:
+            pass
+
+    class Cursor:
+        def __init__(self, connection) -> None:
+            self.connection = connection
+
+        def execute(self, statement, parameters) -> None:
+            assert self.connection.autocommit is True
+            raise RuntimeError("simulated SQL failure")
+
+    connection = Connection()
+    with pytest.raises(RuntimeError, match="simulated SQL failure"):
+        _execute_autocommit(connection, Cursor(connection), "CALL test()", ())
+
+    assert connection.autocommit is False
+
+
 def _refresh_month(connection, schema: str, start: datetime, end: datetime) -> None:
     cursor = connection.cursor()
     try:
-        cursor.execute(
-            "CALL refresh_continuous_aggregate(%s::regclass, %s, %s)",
+        _execute_autocommit(
+            connection,
+            cursor,
+            "CALL refresh_continuous_aggregate(%s::regclass, %s::timestamptz, %s::timestamptz)",
             (f"{schema}.agent_event_cost_monthly", start, end),
         )
     finally:
@@ -59,8 +113,7 @@ def _run_retention_job(connection, schema: str, *, table: str) -> None:
         rows = cursor.fetchall()
         if len(rows) != 1:
             raise AssertionError("Expected one scheduled retention job.")
-        cursor.execute("CALL run_job(%s)", (rows[0][0],))
-        connection.commit()
+        _execute_autocommit(connection, cursor, "CALL run_job(%s::integer)", (rows[0][0],))
     finally:
         cursor.close()
 
@@ -68,13 +121,14 @@ def _run_retention_job(connection, schema: str, *, table: str) -> None:
 def _drop_test_schema(connection, schema: str) -> None:
     cursor = connection.cursor()
     try:
+        connection.rollback()
         cursor.execute(
             """SELECT job_id FROM timescaledb_information.jobs
                WHERE proc_schema = %s OR hypertable_schema = %s""",
             (schema, schema),
         )
         for row in cursor.fetchall():
-            cursor.execute("SELECT delete_job(%s)", (row[0],))
+            cursor.execute("SELECT delete_job(%s::integer)", (row[0],))
         connection.commit()
         cursor.execute(f"DROP SCHEMA IF EXISTS {quote_schema(schema)} CASCADE")
         connection.commit()
@@ -98,14 +152,12 @@ def test_hybrid_memory_cost_events_and_retention_on_tiger() -> None:
     try:
         connection = connect_tiger()
     except Exception as error:
-        pytest.fail(f"Tiger Cloud connection failed ({safe_database_category(error)}).")
+        pytest.fail(f"Tiger Cloud connection failed ({safe_database_diagnostic(error)}).")
 
-    schema_created = False
     try:
         cursor = connection.cursor()
         try:
             cursor.execute(f"CREATE SCHEMA {quote_schema(schema)}")
-            schema_created = True
             cursor.execute(f"SET search_path TO {quote_schema(schema)}, public")
         finally:
             cursor.close()
@@ -174,16 +226,21 @@ def test_hybrid_memory_cost_events_and_retention_on_tiger() -> None:
             connection, repository="test/repository", month_start=month_start
         ) <= Decimal("10.00")
 
+        connection.commit()
         cursor = connection.cursor()
         try:
-            cursor.execute(
-                "UPDATE agent_events SET cost_usd = 0 WHERE review_id = %s",
-                ("test-review",),
-            )
-        except Exception:
-            connection.rollback()
-        else:
-            pytest.fail("agent_events accepted an UPDATE despite its append-only contract.")
+            cursor.execute("SAVEPOINT append_only_probe")
+            try:
+                cursor.execute(
+                    "UPDATE agent_events SET cost_usd = 0 WHERE review_id = %s",
+                    ("test-review",),
+                )
+            except Exception:
+                cursor.execute("ROLLBACK TO SAVEPOINT append_only_probe")
+                cursor.execute("RELEASE SAVEPOINT append_only_probe")
+            else:
+                cursor.execute("RELEASE SAVEPOINT append_only_probe")
+                pytest.fail("agent_events accepted an UPDATE despite its append-only contract.")
         finally:
             cursor.close()
 
@@ -234,11 +291,10 @@ def test_hybrid_memory_cost_events_and_retention_on_tiger() -> None:
     except AssertionError:
         raise
     except Exception as error:
-        pytest.fail(f"Tiger Cloud memory integration failed ({safe_database_category(error)}).")
+        pytest.fail(f"Tiger Cloud memory integration failed ({safe_database_diagnostic(error)}).")
     finally:
         try:
-            if schema_created:
-                _drop_test_schema(connection, schema)
+            _drop_test_schema(connection, schema)
         finally:
             try:
                 connection.close()

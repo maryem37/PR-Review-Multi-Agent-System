@@ -1,0 +1,32 @@
+{
+  "task": "MEMORY-AUDIT",
+  "gate": "memory-tests",
+  "kind": "command",
+  "attempt": "43b9d2ea-99d6-404c-bb71-b0177912b3c6",
+  "command": "python -m pytest backend/tests/integration/test_memory_events.py",
+  "started_at": "2026-12-12T23:08:49.976Z",
+  "observed_at": "2026-12-12T23:09:15.212Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0\r\nrootdir: D:\\ai_prev\r\nconfigfile: pyproject.toml\r\nplugins: anyio-4.14.1, deepeval-4.3.2, langsmith-0.10.1, asyncio-1.4.1.post1, repeat-0.9.4, rerunfailures-16.7, xdist-3.8.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 4 items\r\n\r\nbackend\\tests\\integration\\test_memory_events.py ....                     [100%]Running teardown with pytest sessionfinish...\r\n\r\n\r\n============================= 4 passed in 20.85s ==============================\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "2aa576f825829d7041db1c34758621d366654ada",
+    "dirty": true
+  },
+  "source_hash": "78d4fba37ef0093e5a29c36e04ce71c5d14f223421e0b0b8b2f9f0023c7a1688",
+  "before_hash": "78d4fba37ef0093e5a29c36e04ce71c5d14f223421e0b0b8b2f9f0023c7a1688",
+  "config_hash": "9da713370539fdde13984ef5de87162731d392628930234387b0178e7d307b12",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {
+      "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba"
+    }
+  },
+  "hash": "ac3de224aede47cc28f1b51d48a1ee4b01d23987cd177c5dee974efc6beb8a13"
+}

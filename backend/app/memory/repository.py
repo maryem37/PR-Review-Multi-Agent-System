@@ -20,7 +20,8 @@ def upsert_code_chunk(
         cursor.execute(
             """INSERT INTO code_chunks
                    (repository, source_revision, path, chunk_index, content, embedding, last_indexed_at)
-               VALUES (%s, %s, %s, %s, %s, %s::vector, COALESCE(%s, clock_timestamp()))
+               VALUES (%s, %s, %s, %s, %s, %s::vector,
+                       COALESCE(%s::timestamptz, clock_timestamp()))
                ON CONFLICT (repository, source_revision, path, chunk_index)
                DO UPDATE SET content = EXCLUDED.content,
                              embedding = EXCLUDED.embedding,

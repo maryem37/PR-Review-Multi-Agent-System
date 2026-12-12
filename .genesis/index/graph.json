@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "ai_prev",
-  "revision": "faab0d3b0deb4c98d1301f8f2df46ee39d528265",
-  "sourceHash": "ce21d344a159cac24eb32fdd7f0e4dfb14c598d44195040c74ad1bbf64349a3f",
+  "revision": "2aa576f825829d7041db1c34758621d366654ada",
+  "sourceHash": "86a76034a1b89e99da5e61f66ca87c59df1d53ad1dd09d513237fcf7dc035106",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -57,7 +57,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "e35c9fd71cfac9c68417b5977af32e9c01c6fb1b9e69c0b5e72a0fd6af4dfefb"
+      "contentHash": "5bcbf6315f1b89a64bfda2537e07da3699c69b6f28d0b1ae5aa84c5170c4de7e"
     },
     {
       "id": "file:backend/app/main.py",
@@ -87,7 +87,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "52b4bc70cf6efd6efbbdcdee68d5a6b5afb7c2a62327a6fee3ee7bf80a3ed77c"
+      "contentHash": "dba0c45b428b65998ca6183f8266efd450729e1e024bd4e907e6f45c7d4fe155"
     },
     {
       "id": "file:backend/app/memory/embeddings.py",
@@ -107,7 +107,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "8fd41a4a3d3d22161fae23664fc810df25ffd6bf0131d87ee9086b75d37ded02"
+      "contentHash": "200a84bb39988ca7e7748c9a42e4096e543c465835558bc7d92f3ce3d6ac029a"
     },
     {
       "id": "file:backend/app/memory/schema.py",
@@ -227,7 +227,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "89ee06eced7aad02bd8a3e601275a21341ebca41e5d06817e331199d98a8cf22"
+      "contentHash": "45c68eb2d954c4f24a8704e6d096b01319613342b0abbe4e39e349159e624a66"
     },
     {
       "id": "file:backend/tests/unit/test_aggregator.py",
@@ -258,6 +258,16 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "7566a7d263f0f9edb918540634ff6ae7adac38ea16f9323c1a7dcc5cfdd0cce6"
+    },
+    {
+      "id": "file:backend/tests/unit/test_memory_database.py",
+      "type": "file",
+      "label": "backend/tests/unit/test_memory_database.py",
+      "path": "backend/tests/unit/test_memory_database.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "6ddee479055a8700cf23c332bb18b5e4817966f1a4200f4812e35aa9df47f57a"
     },
     {
       "id": "file:backend/tests/unit/test_provider_secrets.py",
@@ -1236,7 +1246,7 @@
     }
   ],
   "warnings": [
-    "Python AST unavailable: python3 failed"
+    "Python AST unavailable: Python was not found; run without arguments to install from the Microsoft Store, or disable this shortcut from Settings > Apps > Advanced app settings > App execution aliases."
   ],
   "stats": {
     "unresolvedCalls": 32

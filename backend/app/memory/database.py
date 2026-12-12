@@ -1,6 +1,7 @@
 """Tiger Cloud connections with safe, non-sensitive failures."""
 
 import os
+import re
 import socket
 import ssl
 from urllib.parse import unquote, urlsplit
@@ -23,11 +24,19 @@ def _error_chain(error: Exception) -> list[Exception]:
     return chain
 
 
+def _sqlstate(error: Exception) -> str:
+    state = getattr(error, "sqlstate", "") or ""
+    if not state and error.args and isinstance(error.args[0], dict):
+        state = error.args[0].get("C", "")
+    state = str(state)
+    return state if re.fullmatch(r"[0-9A-Z]{5}", state) else ""
+
+
 def safe_database_category(error: Exception) -> str:
     chain = _error_chain(error)
     names = " ".join(type(item).__name__.lower() for item in chain)
     messages = " ".join(str(item).lower() for item in chain)
-    states = [str(getattr(item, "sqlstate", "") or "") for item in chain]
+    states = [_sqlstate(item) for item in chain]
     if any(state.startswith("28") for state in states) or any(
         marker in names + " " + messages
         for marker in ("authentication", "invalidpassword", "password authentication failed")
@@ -45,6 +54,12 @@ def safe_database_category(error: Exception) -> str:
     ):
         return "ssl"
     return "other"
+
+
+def safe_database_diagnostic(error: Exception) -> str:
+    chain = _error_chain(error)
+    sqlstate = next((state for item in chain if (state := _sqlstate(item))), "unknown")
+    return f"{safe_database_category(error)}, SQLSTATE {sqlstate}"
 
 
 def connect_tiger(database_url: str | None = None):
