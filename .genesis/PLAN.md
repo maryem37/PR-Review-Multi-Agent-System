@@ -34,7 +34,7 @@
 
 ### MEMORY-AUDIT — Run hybrid retrieval and integration tests against real Tiger Cloud; persist audit and cost events with 30-day trace and code-chunk retention.
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-9, FR-10, NFR-4, NFR-5, NFR-6, AC-6, AC-10, FR-13, NFR-8, AC-13
 - scope: backend/app/memory/, backend/app/events/, backend/migrations/, backend/tests/integration/test_memory_events.py, README.md
 - gates: memory-tests: python -m pytest backend/tests/integration/test_memory_events.py, independent-review: pass
@@ -42,7 +42,7 @@
 
 ### HUMAN-APPROVAL — Route low-confidence or critical reviews into an auditable approval queue with approve and reject actions
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-11, FR-12, NFR-5, AC-7, AC-8
 - scope: backend/app/approvals.py, backend/tests/unit/test_approvals.py, frontend/app/approvals/, frontend/tests/approvals/
 - gates: approval-tests: python -m pytest backend/tests/unit/test_approvals.py, independent-review: pending, frontend-tests: npm test --prefix frontend

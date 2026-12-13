@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-13T15:06:28.095Z"
+    "updated_at": "2026-12-13T23:04:23.243Z"
   },
   "policy": {
     "ponytail": "full",
@@ -25,7 +25,7 @@
   "lifecycle": {
     "phase": "build",
     "status": "active",
-    "active_task": "MEMORY-AUDIT",
+    "active_task": "HUMAN-APPROVAL",
     "blocker": null,
     "next_action": "Run the task pre-flight."
   },
@@ -640,7 +640,7 @@
     {
       "id": "MEMORY-AUDIT",
       "outcome": "Run hybrid retrieval and integration tests against real Tiger Cloud; persist audit and cost events with 30-day trace and code-chunk retention.",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -707,11 +707,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/MEMORY-AUDIT-memory-tests-d8c9fffa-a876-4bf4-88f9-0865292d95b2.json",
-            "hash": "495d6c164bf8cfa608b930b076ff90d8e560c9e63b5ac81e7329a71d947153d0",
-            "source_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c",
+            "path": ".genesis/evidence/MEMORY-AUDIT-memory-tests-b5a10441-a78d-49e2-9b45-3c8464c7d7b0.json",
+            "hash": "3c374fc6f662d23ef18f8d6e0e6908e4d06813c73ba96a0bb0833f4df4cd8557",
+            "source_hash": "16f90a365035f63445eecaf820b0d893e4f15520064da74a0d6514f498f5c58f",
             "config_hash": "75dca4a84b8c04ea295f0f0508ef5ad776a8cef22b9df5a84ad7fd36b77f26e8",
-            "observed_at": "2026-12-13T15:06:06.214Z"
+            "observed_at": "2026-12-13T23:03:42.170Z"
           }
         },
         {
@@ -721,11 +721,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/MEMORY-AUDIT-independent-review-c5423414-2584-4615-a7c1-c482e02b8020.json",
-            "hash": "81879d1b051e9fff43f85dc814ca95b94eb47522c069c8790136554ae0e7399b",
-            "source_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c",
+            "path": ".genesis/evidence/MEMORY-AUDIT-independent-review-d417912c-82db-4ca4-8f02-6ebdd6c0115f.json",
+            "hash": "85445ceac39f545650091afcc69dc6889be9e4e6b1dce71ac3ac563896b798e3",
+            "source_hash": "16f90a365035f63445eecaf820b0d893e4f15520064da74a0d6514f498f5c58f",
             "config_hash": "75dca4a84b8c04ea295f0f0508ef5ad776a8cef22b9df5a84ad7fd36b77f26e8",
-            "observed_at": "2026-12-13T15:06:26.819Z"
+            "observed_at": "2026-12-13T23:04:12.426Z"
           }
         }
       ],
@@ -735,7 +735,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:20:13.155Z",
-      "updated_at": "2026-12-09T00:20:13.156Z",
+      "updated_at": "2026-12-13T23:04:23.197Z",
       "base_manifest": {
         ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
         ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
@@ -772,7 +772,7 @@
     {
       "id": "HUMAN-APPROVAL",
       "outcome": "Route low-confidence or critical reviews into an auditable approval queue with approve and reject actions",
-      "state": "queued",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -837,7 +837,48 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:20:13.372Z",
-      "updated_at": "2026-12-09T00:20:13.373Z"
+      "updated_at": "2026-12-09T00:20:13.373Z",
+      "base_manifest": {
+        ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
+        ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "README.md": "4d3f9f0abef9acd56e78138da52e04e66264d399d5059c0a899ab8e17b85f1ff",
+        "SPEC.md": "6995c8771759be88137b5a4ea0d5158c58621cf48521d61f4445da14fa8c1de7",
+        "backend/app/__init__.py": "91604ed2eeef716c42156944eb18c5108a1c2c99a3a83557929c0fa0da204887",
+        "backend/app/config.py": "1c354d72729cbd31180a028926a26649f15fe1ab6a0b045f48129963e00de9f5",
+        "backend/app/events/__init__.py": "3b9d09886c7a35b8e13b1966305f63131a197d2d9a6f7856a384eeb105cdea22",
+        "backend/app/events/repository.py": "cb1f277e3e4bd99e96eab85fb60b083b440e87eb1ebaff3bfa4f3d23ce778b11",
+        "backend/app/main.py": "4399947361c746328633ac9c3691928e76573bf927d325b4cb63220c6a591ae6",
+        "backend/app/memory/__init__.py": "d703d1462435abbaa11f8b536af6d6f5c4f97dd1b44734ba00fc8fb913c11300",
+        "backend/app/memory/database.py": "d915899fa64ad0918f549476244144fe962ff84529e6b439d83394a6107f3d5e",
+        "backend/app/memory/embeddings.py": "18dbd8006828ab166ab8cde6768d6fa7e80595f32e7ce296d426c5c032e0357e",
+        "backend/app/memory/repository.py": "66d64caeeddf22d4d73d1f79eb51b060c0a1735252799a3194eb758d819ce2fc",
+        "backend/app/memory/schema.py": "6362abd575814a3760883c1bfdb64c48fc0fb78acfaf12c2cd290d45d92a784c",
+        "backend/app/queue.py": "53ebef6ec2d6da082cff48c242a33fcb9fb63270a5776130b63e568a588dc5ff",
+        "backend/app/review/__init__.py": "998e417a0208efa93cf3f4d0f6bdbc75d1e60683a46d3a66c053e8d21c17a9d5",
+        "backend/app/review/agents.py": "86e87317d81ea075065552730f66986628534363fd8afdf82e7440747c4894ab",
+        "backend/app/review/aggregator.py": "ac996299e32fa9bf8514e1cda442a4486ebb3f966c68eeb0cdbeb1344747d6d5",
+        "backend/app/review/diffs.py": "436d518acdd42b12e99d6dabe8917287423429388e9a1442063dc87270f9fa6d",
+        "backend/app/review/graph.py": "a8f703ccbf0e7fed30a56eaab7bc4e6e9e684733e7184cad6e8a5297d2052bf4",
+        "backend/app/review/models.py": "d3aa4ec06dc64205636b82cf505ff3fe73a98c60592cc1946f2d5c5f11efc571",
+        "backend/app/webhooks.py": "259bc1a80158f5f51c1377dbc1a0c7cea191d973f226c4522ad417d4424fdd9a",
+        "backend/app/worker.py": "18952c6ce727c50b9021215d2ffdc1122c104b89f2e611155d54e348960db0cc",
+        "backend/migrations/001_memory_audit.sql": "91c9c575240c53687f2b96b8154c901e4dab93ba12cd977a97598bc54dbb5624",
+        "backend/tests/conftest.py": "3d8138f357975841466071711d1dcee701abcdbe2ed768199c01b4f7c1d36495",
+        "backend/tests/integration/test_memory_events.py": "cc14c5782f09a85b50daf075270703f8788c89ce247a3589bca4530bad07a1c9",
+        "backend/tests/unit/test_aggregator.py": "355e430f3eb8744ce91bb0a33df2af223997d0d6dd1c3bf8a1929cc84169095d",
+        "backend/tests/unit/test_config.py": "8d5b6f6e8c011462523411e0eaa0de604199bbdd0b149719c562d4a82dcc8e0a",
+        "backend/tests/unit/test_idempotency.py": "af2f52d611b4b093d5f003d8e10d391f591bec05896544d9779c5a1d1a1a6244",
+        "backend/tests/unit/test_provider_secrets.py": "168658004721d1c30c1cc8968b8d8da77dcb00dfae83a92c5e2708d0f8d775ee",
+        "backend/tests/unit/test_review_graph.py": "15d62714b6862bf3dca947b6750bf36e261afbd9b10a152db12c84c5565575b9",
+        "backend/tests/unit/test_severity.py": "15ccc7806a89c5e97b0b2af03e1ed67085b4b3fb29be97f9636bc68ed11ef17c",
+        "backend/tests/unit/test_webhooks.py": "7f4a49293bdf0c2d4e320f56b9fdd8cdbaf1a68afaed5977572b97f3454b809e",
+        "frontend/package.json": "c2b87ca3aba64e3fc9fba4f71fbe1b7742375d6dcc4d9a05fd7d777c8cdb28dd",
+        "pyproject.toml": "306515f2247641d494df2770988b85d9a8259748e9bfb7472c9bf4b0912c599b",
+        "railway.toml": "9555d987110704ba0279ebb4bbe7d59d7f87c5de080ad501a8197e77c69b0259",
+        "scripts/check_provider_secrets.py": "e3e71b7e9847d6403563614d2a6c2d5bb09bb8a6a5551d5ec2e150f8908621ba"
+      }
     },
     {
       "id": "GITHUB-DELIVERY",
@@ -1312,6 +1353,15 @@
     {
       "id": "c5423414-2584-4615-a7c1-c482e02b8020",
       "at": "2026-12-13T15:06:26.819Z",
+      "action": "approve",
+      "task": "MEMORY-AUDIT",
+      "human": "mariem",
+      "reason": "Diff examiné : trigger TRUNCATE, tests dans le périmètre, périmètre élargi à README.md, tests Tiger réels passés, aucun secret",
+      "revision": null
+    },
+    {
+      "id": "d417912c-82db-4ca4-8f02-6ebdd6c0115f",
+      "at": "2026-12-13T23:04:12.426Z",
       "action": "approve",
       "task": "MEMORY-AUDIT",
       "human": "mariem",
@@ -2565,6 +2615,32 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-13T15:06:06.214Z"
+    },
+    {
+      "id": "b5a10441-a78d-49e2-9b45-3c8464c7d7b0",
+      "task": "MEMORY-AUDIT",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/integration/test_memory_events.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 3832,
+      "child_pid": 1504,
+      "started_at": "2026-12-13T23:03:00.045Z",
+      "status": "passed",
+      "before_hash": "16f90a365035f63445eecaf820b0d893e4f15520064da74a0d6514f498f5c58f",
+      "config_hash": "75dca4a84b8c04ea295f0f0508ef5ad776a8cef22b9df5a84ad7fd36b77f26e8",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-13T23:03:42.170Z"
     }
   ],
   "authorizations": [
@@ -2625,11 +2701,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-13T15:06:27.997Z",
+    "at": "2026-12-13T22:59:40.830Z",
     "revision": {
-      "commit": "4fec6ae9d947548358aa5376c6b9611feb1a354b",
+      "commit": "0fc7912b407ed997657d31121ce89f4c42b7aac6",
       "dirty": true,
-      "source_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c"
+      "source_hash": "3c8b41c8c4491cc3b4d780d9b6533aadf28b0241e851aa55a2cf6e91fb2ae1a5"
     },
     "active_task": "MEMORY-AUDIT",
     "next_action": "Run the task pre-flight."
