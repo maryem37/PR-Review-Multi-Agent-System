@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-12T23:09:40.412Z"
+    "updated_at": "2026-12-13T15:06:28.095Z"
   },
   "policy": {
     "ponytail": "full",
@@ -74,14 +74,14 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-12T12:25:35.664Z",
-      "source_hash": "03d65352806108de3840b2b0fba62729c886f2ff069f0ff8af61e6d89b034718"
+      "at": "2026-12-13T15:05:23.083Z",
+      "source_hash": "feb2563ddc06ae10e0a72470dde2d551d366b1951b7c9c7ee6424423476e38bc"
     },
     "plan_approval": {
       "human": "mariem",
-      "reason": "Revised SERVICE-SECRETS: pg8000 driver gate only",
-      "at": "2026-12-12T12:25:36.746Z",
-      "source_hash": "03d65352806108de3840b2b0fba62729c886f2ff069f0ff8af61e6d89b034718"
+      "reason": "Revised MEMORY-AUDIT scope: add README.md only",
+      "at": "2026-12-13T15:05:23.980Z",
+      "source_hash": "feb2563ddc06ae10e0a72470dde2d551d366b1951b7c9c7ee6424423476e38bc"
     }
   },
   "artifacts": [
@@ -267,6 +267,15 @@
       "source": "Maintainer bug report and local unit tests, 2026-12-12",
       "tags": [],
       "recorded_at": "2026-12-12T16:28:17.044Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-5efaddce",
+      "title": "Plan reopen blocked by active paused task",
+      "text": "On 2026-12-13, after pausing MEMORY-AUDIT for a requested scope-only plan revision, genesis plan reopen . --human Maryem --reason ... refused with: complete or reject the active task before reopening the plan. The task must stay paused while its scope is corrected. Workaround authorized by the maintainer: update only the canonical MEMORY-AUDIT scope in .genesis/project.json, then run genesis plan check; do not change requirements, gates, dependencies, or other task scopes.",
+      "source": "Genesis CLI response during maintainer-authorized MEMORY-AUDIT plan revision, 2026-12-13",
+      "tags": [],
+      "recorded_at": "2026-12-13T13:05:28.582Z",
       "paths": []
     }
   ],
@@ -638,7 +647,8 @@
         "backend/app/memory/",
         "backend/app/events/",
         "backend/migrations/",
-        "backend/tests/integration/test_memory_events.py"
+        "backend/tests/integration/test_memory_events.py",
+        "README.md"
       ],
       "dependencies": [
         "FOUNDATION",
@@ -697,11 +707,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/MEMORY-AUDIT-memory-tests-43b9d2ea-99d6-404c-bb71-b0177912b3c6.json",
-            "hash": "ac3de224aede47cc28f1b51d48a1ee4b01d23987cd177c5dee974efc6beb8a13",
-            "source_hash": "78d4fba37ef0093e5a29c36e04ce71c5d14f223421e0b0b8b2f9f0023c7a1688",
-            "config_hash": "9da713370539fdde13984ef5de87162731d392628930234387b0178e7d307b12",
-            "observed_at": "2026-12-12T23:09:15.212Z"
+            "path": ".genesis/evidence/MEMORY-AUDIT-memory-tests-d8c9fffa-a876-4bf4-88f9-0865292d95b2.json",
+            "hash": "495d6c164bf8cfa608b930b076ff90d8e560c9e63b5ac81e7329a71d947153d0",
+            "source_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c",
+            "config_hash": "75dca4a84b8c04ea295f0f0508ef5ad776a8cef22b9df5a84ad7fd36b77f26e8",
+            "observed_at": "2026-12-13T15:06:06.214Z"
           }
         },
         {
@@ -711,11 +721,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/MEMORY-AUDIT-independent-review-1b4ec52c-8298-49a0-bb43-2fb4a76b2e6d.json",
-            "hash": "d217e5fe1e00590e5ab4eaa2e639f5fe68b5124939fe0a70b8d915d6c9bf883d",
-            "source_hash": "78d4fba37ef0093e5a29c36e04ce71c5d14f223421e0b0b8b2f9f0023c7a1688",
-            "config_hash": "9da713370539fdde13984ef5de87162731d392628930234387b0178e7d307b12",
-            "observed_at": "2026-12-12T23:09:38.736Z"
+            "path": ".genesis/evidence/MEMORY-AUDIT-independent-review-c5423414-2584-4615-a7c1-c482e02b8020.json",
+            "hash": "81879d1b051e9fff43f85dc814ca95b94eb47522c069c8790136554ae0e7399b",
+            "source_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c",
+            "config_hash": "75dca4a84b8c04ea295f0f0508ef5ad776a8cef22b9df5a84ad7fd36b77f26e8",
+            "observed_at": "2026-12-13T15:06:26.819Z"
           }
         }
       ],
@@ -1279,6 +1289,33 @@
       "task": "MEMORY-AUDIT",
       "human": "mariem",
       "reason": "Diff examiné : migration idempotente, rétention 30 jours, append-only, agrégat de coût, tests Tiger réels passés, aucun secret",
+      "revision": null
+    },
+    {
+      "id": "771594b7-c7d6-42c0-a62c-1200479b4c08",
+      "at": "2026-12-13T13:05:03.914Z",
+      "action": "pause",
+      "task": "MEMORY-AUDIT",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "8f125c2c-2b0d-45d6-b324-27a014a4003b",
+      "at": "2026-12-13T15:05:24.673Z",
+      "action": "resume",
+      "task": "MEMORY-AUDIT",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "c5423414-2584-4615-a7c1-c482e02b8020",
+      "at": "2026-12-13T15:06:26.819Z",
+      "action": "approve",
+      "task": "MEMORY-AUDIT",
+      "human": "mariem",
+      "reason": "Diff examiné : trigger TRUNCATE, tests dans le périmètre, périmètre élargi à README.md, tests Tiger réels passés, aucun secret",
       "revision": null
     }
   ],
@@ -2476,6 +2513,58 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-12T23:09:15.212Z"
+    },
+    {
+      "id": "5390fa4c-0ca0-4a6c-93af-8aabf3b50bc4",
+      "task": "MEMORY-AUDIT",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/integration/test_memory_events.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 14984,
+      "child_pid": 11288,
+      "started_at": "2026-12-12T23:19:06.840Z",
+      "status": "passed",
+      "before_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c",
+      "config_hash": "9da713370539fdde13984ef5de87162731d392628930234387b0178e7d307b12",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "d1361430a81ce65c683579122302d68b7b869b4ccedf970a0e2bc85025661cba"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T23:19:31.515Z"
+    },
+    {
+      "id": "d8c9fffa-a876-4bf4-88f9-0865292d95b2",
+      "task": "MEMORY-AUDIT",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/integration/test_memory_events.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 22052,
+      "child_pid": 20624,
+      "started_at": "2026-12-13T15:05:36.771Z",
+      "status": "passed",
+      "before_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c",
+      "config_hash": "75dca4a84b8c04ea295f0f0508ef5ad776a8cef22b9df5a84ad7fd36b77f26e8",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {
+          "TIGER_DATABASE_URL": "5a42f60a790863f8c06e57327bf7116900a94dc23154b1e785a0b734d7afaf74"
+        }
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-13T15:06:06.214Z"
     }
   ],
   "authorizations": [
@@ -2536,11 +2625,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-12T23:09:40.286Z",
+    "at": "2026-12-13T15:06:27.997Z",
     "revision": {
-      "commit": "2aa576f825829d7041db1c34758621d366654ada",
+      "commit": "4fec6ae9d947548358aa5376c6b9611feb1a354b",
       "dirty": true,
-      "source_hash": "78d4fba37ef0093e5a29c36e04ce71c5d14f223421e0b0b8b2f9f0023c7a1688"
+      "source_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c"
     },
     "active_task": "MEMORY-AUDIT",
     "next_action": "Run the task pre-flight."

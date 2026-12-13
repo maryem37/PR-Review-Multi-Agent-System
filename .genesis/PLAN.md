@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: mariem at 2026-12-12T12:25:36.746Z
+- plan approval: mariem at 2026-12-13T15:05:23.980Z
 
 ## Tasks
 
@@ -36,7 +36,7 @@
 
 - state/risk: active / medium
 - requirements: FR-9, FR-10, NFR-4, NFR-5, NFR-6, AC-6, AC-10, FR-13, NFR-8, AC-13
-- scope: backend/app/memory/, backend/app/events/, backend/migrations/, backend/tests/integration/test_memory_events.py
+- scope: backend/app/memory/, backend/app/events/, backend/migrations/, backend/tests/integration/test_memory_events.py, README.md
 - gates: memory-tests: python -m pytest backend/tests/integration/test_memory_events.py, independent-review: pass
 - next: Run the task pre-flight.
 

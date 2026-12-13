@@ -29,6 +29,25 @@ def test_fake_embedder_is_deterministic_and_256_dimensional() -> None:
     assert first == embedder.embed("fixed test input")
 
 
+def test_safe_database_diagnostic_includes_category_and_sqlstate_only() -> None:
+    # pg8000 stores PostgreSQL protocol fields in args[0], with C as SQLSTATE.
+    error = Exception(
+        {"C": "42P18", "M": "could not translate host name db.example.com token=secret"}
+    )
+
+    diagnostic = safe_database_diagnostic(error)
+
+    assert diagnostic == "host, SQLSTATE 42P18"
+    assert "db.example.com" not in diagnostic
+    assert "secret" not in diagnostic
+
+
+def test_safe_database_diagnostic_redacts_unrecognized_sqlstate() -> None:
+    error = Exception({"C": "sensitive-data", "M": "details"})
+
+    assert safe_database_diagnostic(error) == "other, SQLSTATE unknown"
+
+
 def _execute_autocommit(connection, cursor, statement: str, parameters: tuple) -> None:
     connection.commit()
     previous_autocommit = connection.autocommit
@@ -241,6 +260,25 @@ def test_hybrid_memory_cost_events_and_retention_on_tiger() -> None:
             else:
                 cursor.execute("RELEASE SAVEPOINT append_only_probe")
                 pytest.fail("agent_events accepted an UPDATE despite its append-only contract.")
+        finally:
+            cursor.close()
+
+        cursor = connection.cursor()
+        try:
+            cursor.execute("SAVEPOINT append_only_truncate_probe")
+            try:
+                cursor.execute("TRUNCATE agent_events")
+            except Exception as error:
+                details = error.args[0] if error.args else None
+                message = details.get("M") if isinstance(details, dict) else None
+                cursor.execute("ROLLBACK TO SAVEPOINT append_only_truncate_probe")
+                cursor.execute("RELEASE SAVEPOINT append_only_truncate_probe")
+                assert message == "agent_events is append-only", (
+                    "TRUNCATE failed for a reason other than the append-only trigger."
+                )
+            else:
+                cursor.execute("RELEASE SAVEPOINT append_only_truncate_probe")
+                pytest.fail("agent_events accepted TRUNCATE despite its append-only contract.")
         finally:
             cursor.close()
 

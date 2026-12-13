@@ -19,10 +19,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: b69a283d82982c768a79135c6f8a2072c354eee7e0cf108976a0d4394e604062. Use --since only after receiving that full packet; kickoff is not the packet.
+Context fingerprint: 7f2c9f15ef3437e7faf02d51f2be74c18b58c780a20556d626a1e5f61b755dd3. Use --since only after receiving that full packet; kickoff is not the packet.
 - DECISION-c42f17df: Latency severity and code chunk retention
+- KNOWLEDGE-5efaddce: Plan reopen blocked by active paused task
 - KNOWLEDGE-54b1aa54: Tiger and Redis manual connectivity verified
-- DECISION-bed3d24d: Provider check uses pure-Python PostgreSQL TLS and Redis TLS
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

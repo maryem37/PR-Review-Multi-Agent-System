@@ -62,6 +62,12 @@ CREATE TRIGGER agent_events_no_update
 BEFORE UPDATE ON agent_events
 FOR EACH ROW EXECUTE FUNCTION reject_agent_event_update();
 
+DROP TRIGGER IF EXISTS agent_events_no_truncate ON agent_events;
+
+CREATE TRIGGER agent_events_no_truncate
+BEFORE TRUNCATE ON agent_events
+FOR EACH STATEMENT EXECUTE FUNCTION reject_agent_event_update();
+
 SELECT add_retention_policy(
     'agent_events', drop_after => INTERVAL '30 days',
     schedule_interval => INTERVAL '1 day', if_not_exists => TRUE

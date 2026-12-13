@@ -1,0 +1,13 @@
+{
+  "task": "MEMORY-AUDIT",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "c5423414-2584-4615-a7c1-c482e02b8020",
+  "human": "mariem",
+  "reason": "Diff examiné : trigger TRUNCATE, tests dans le périmètre, périmètre élargi à README.md, tests Tiger réels passés, aucun secret",
+  "observed_at": "2026-12-13T15:06:26.819Z",
+  "source_hash": "a24ba3be9d17a69fa98edfccf6aa2cb2fd2d6da72d6b8bff6822858467becb1c",
+  "config_hash": "75dca4a84b8c04ea295f0f0508ef5ad776a8cef22b9df5a84ad7fd36b77f26e8",
+  "reviewed_proofs": "c5e718adbe68ce3169679f5d80da48fb980144e9e32f134203473c398c2c0a49",
+  "hash": "81879d1b051e9fff43f85dc814ca95b94eb47522c069c8790136554ae0e7399b"
+}
