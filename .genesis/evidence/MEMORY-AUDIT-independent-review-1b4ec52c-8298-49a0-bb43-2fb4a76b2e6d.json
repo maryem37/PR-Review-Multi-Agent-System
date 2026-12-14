@@ -1,0 +1,13 @@
+{
+  "task": "MEMORY-AUDIT",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "1b4ec52c-8298-49a0-bb43-2fb4a76b2e6d",
+  "human": "mariem",
+  "reason": "Diff examiné : migration idempotente, rétention 30 jours, append-only, agrégat de coût, tests Tiger réels passés, aucun secret",
+  "observed_at": "2026-12-12T23:09:38.736Z",
+  "source_hash": "78d4fba37ef0093e5a29c36e04ce71c5d14f223421e0b0b8b2f9f0023c7a1688",
+  "config_hash": "9da713370539fdde13984ef5de87162731d392628930234387b0178e7d307b12",
+  "reviewed_proofs": "0c8e038dbd39f7abfc08788813f7c44432a29752a7579501972160fb05c5e54d",
+  "hash": "d217e5fe1e00590e5ab4eaa2e639f5fe68b5124939fe0a70b8d915d6c9bf883d"
+}

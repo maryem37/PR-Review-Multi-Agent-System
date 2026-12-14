@@ -1,0 +1,30 @@
+{
+  "task": "HUMAN-APPROVAL",
+  "gate": "approval-tests",
+  "kind": "command",
+  "attempt": "a3545cc7-477d-4dc3-be89-b69fcc701bf2",
+  "command": "python -m pytest backend/tests/unit/test_approvals.py",
+  "started_at": "2026-12-14T10:51:28.241Z",
+  "observed_at": "2026-12-14T10:51:37.141Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "============================= test session starts =============================\r\nplatform win32 -- Python 3.11.0, pytest-9.1.1, pluggy-1.6.0\r\nrootdir: D:\\ai_prev\r\nconfigfile: pyproject.toml\r\nplugins: anyio-4.14.1, deepeval-4.3.2, langsmith-0.10.1, asyncio-1.4.1.post1, repeat-0.9.4, rerunfailures-16.7, xdist-3.8.0\r\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\r\ncollected 9 items\r\n\r\nbackend\\tests\\unit\\test_approvals.py .........                           [100%]Running teardown with pytest sessionfinish...\r\n\r\n\r\n============================== 9 passed in 0.34s ==============================\r\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "88755692320da6255be6c91b624e9734c7368415",
+    "dirty": true
+  },
+  "source_hash": "ce0cb2491fea726f415b257fb0394e56645131f961cf8ac187e220741a393a8e",
+  "before_hash": "ce0cb2491fea726f415b257fb0394e56645131f961cf8ac187e220741a393a8e",
+  "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "f901de10323c953b9bc69057c2d868553ae0bbe3848f03da18583b6dbb83063d"
+}

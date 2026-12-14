@@ -1,0 +1,13 @@
+{
+  "task": "HUMAN-APPROVAL",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "9df53d9e-9402-47cf-9d4a-7f6717687da0",
+  "human": "mariem",
+  "reason": "Diff examiné : seuil fixe, jeton compare_digest côté serveur, décision unique avec motif, migration sans écriture sur agent_events, tests passés, aucun secret",
+  "observed_at": "2026-12-14T10:56:47.443Z",
+  "source_hash": "36a45acf62b9f87e2bd01814fa7938d5ad659beb3c9381a7e1cd84a80e0ade02",
+  "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+  "reviewed_proofs": "c645ce557774b9014963792798117cdc23d3398660e4b195e3216a9f7181da29",
+  "hash": "fe8f552c1248dc4aa2c32a7d5ab6914c76e629606bde9b12516a9ad017cb1a9a"
+}

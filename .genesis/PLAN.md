@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: User at 2026-12-09T19:40:58.003Z
+- plan approval: mariem at 2026-12-13T23:23:56.560Z
 
 ## Tasks
 
@@ -34,33 +34,33 @@
 
 ### MEMORY-AUDIT — Run hybrid retrieval and integration tests against real Tiger Cloud; persist audit and cost events with 30-day trace and code-chunk retention.
 
-- state/risk: queued / medium
+- state/risk: done / medium
 - requirements: FR-9, FR-10, NFR-4, NFR-5, NFR-6, AC-6, AC-10, FR-13, NFR-8, AC-13
-- scope: backend/app/memory/, backend/app/events/, backend/migrations/, backend/tests/integration/test_memory_events.py
-- gates: memory-tests: python -m pytest backend/tests/integration/test_memory_events.py, independent-review: pending
+- scope: backend/app/memory/, backend/app/events/, backend/migrations/, backend/tests/integration/test_memory_events.py, README.md
+- gates: memory-tests: python -m pytest backend/tests/integration/test_memory_events.py, independent-review: pass
 - next: Run the task pre-flight.
 
 ### HUMAN-APPROVAL — Route low-confidence or critical reviews into an auditable approval queue with approve and reject actions
 
-- state/risk: queued / medium
+- state/risk: done / medium
 - requirements: FR-11, FR-12, NFR-5, AC-7, AC-8
-- scope: backend/app/approvals.py, backend/tests/unit/test_approvals.py, frontend/app/approvals/, frontend/tests/approvals/
-- gates: approval-tests: python -m pytest backend/tests/unit/test_approvals.py, independent-review: pending, frontend-tests: npm test --prefix frontend
+- scope: backend/app/approvals.py, backend/tests/unit/test_approvals.py, frontend/app/approvals/, frontend/tests/approvals/, backend/app/main.py, frontend/app/layout.jsx, backend/migrations/002_approvals.sql
+- gates: approval-tests: python -m pytest backend/tests/unit/test_approvals.py, independent-review: pass, frontend-tests: npm test --prefix frontend
 - next: Run the task pre-flight.
 
 ### GITHUB-DELIVERY — Install the GitHub App on one test repository and publish an inline review with a summary after a real pull request event
 
-- state/risk: queued / high
+- state/risk: active / high
 - requirements: FR-8, AC-1, NFR-7, AC-11
 - scope: backend/app/github_app.py, backend/app/publisher.py, backend/tests/integration/test_github_review.py, scripts/check_live_pr.py, README.md
 - gates: github-tests: python -m pytest backend/tests/integration/test_github_review.py, live-pr: python scripts/check_live_pr.py --max-seconds 300, independent-review: pending
 - next: Run the task pre-flight.
 
-### SERVICE-SECRETS — Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only psycopg[binary]>=3.3,<4 for the authenticated Tiger Cloud PostgreSQL connection check.
+### SERVICE-SECRETS — Validate required GitHub, model, Tiger Cloud, and Redis credentials and connectivity without exposing or committing secrets. Add only pg8000 for the authenticated Tiger Cloud PostgreSQL connection check.
 
-- state/risk: blocked / medium
+- state/risk: done / medium
 - requirements: NFR-2
 - scope: scripts/check_provider_secrets.py, backend/tests/unit/test_provider_secrets.py, .env.example, pyproject.toml
-- gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, postgres-driver-import: python -c "import psycopg", provider-secrets: python scripts/check_provider_secrets.py, independent-review: pending
-- next: Rotate the Tiger Cloud password again, download fresh service credentials, update .env from that fresh source, then explicitly authorize one bounded network check.
+- gates: provider-config-tests: python -m pytest backend/tests/unit/test_provider_secrets.py, postgres-driver-import: python -c "import pg8000", provider-secrets: python scripts/check_provider_secrets.py, independent-review: pass
+- next: Resolve the approved-plan gate update through Genesis; then run the single authorized SERVICE-SECRETS check with .env loaded in-process.
 

@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "project": "ai_prev",
-  "revision": "3bfa7c56027a878d3f53bc6631d38eb92b82645e",
-  "sourceHash": "161c84d68123b6fde7eb8428ecb16152a4acfda9296717c90f09aab69fb51895",
+  "revision": "88755692320da6255be6c91b624e9734c7368415",
+  "sourceHash": "5c3d3cde81d97549771d73e16af5a87f1e4e141585d468c7b10a645569ef0ff5",
   "provenance": {
     "tool": "genesis-graphizer",
     "method": "static-analysis",
@@ -40,6 +40,26 @@
       "contentHash": "658b4fb8c776b4609325522e473cf6e4df5f43fd22c8a7710163d499e4723b63"
     },
     {
+      "id": "file:backend/app/events/__init__.py",
+      "type": "file",
+      "label": "backend/app/events/__init__.py",
+      "path": "backend/app/events/__init__.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "26e46d55fc6fae5ca080abf20ef0b0e021d38775996d3cc6d0181895363233ee"
+    },
+    {
+      "id": "file:backend/app/events/repository.py",
+      "type": "file",
+      "label": "backend/app/events/repository.py",
+      "path": "backend/app/events/repository.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "5bcbf6315f1b89a64bfda2537e07da3699c69b6f28d0b1ae5aa84c5170c4de7e"
+    },
+    {
       "id": "file:backend/app/main.py",
       "type": "file",
       "label": "backend/app/main.py",
@@ -48,6 +68,56 @@
       "confidence": 1,
       "extractor": "filesystem",
       "contentHash": "c58d59e828cbbc3501225146f4c1c3b9542c49c3bd247e22ab06e93f51af4f6a"
+    },
+    {
+      "id": "file:backend/app/memory/__init__.py",
+      "type": "file",
+      "label": "backend/app/memory/__init__.py",
+      "path": "backend/app/memory/__init__.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "c17949344b8632c8087723daa4d7e29510912f159d00d0cf6a740eca9586919c"
+    },
+    {
+      "id": "file:backend/app/memory/database.py",
+      "type": "file",
+      "label": "backend/app/memory/database.py",
+      "path": "backend/app/memory/database.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "dba0c45b428b65998ca6183f8266efd450729e1e024bd4e907e6f45c7d4fe155"
+    },
+    {
+      "id": "file:backend/app/memory/embeddings.py",
+      "type": "file",
+      "label": "backend/app/memory/embeddings.py",
+      "path": "backend/app/memory/embeddings.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "9ddf242065d78587637ceb7bebd347bd4bc3dda7344f5011b5382c780e2cd5c8"
+    },
+    {
+      "id": "file:backend/app/memory/repository.py",
+      "type": "file",
+      "label": "backend/app/memory/repository.py",
+      "path": "backend/app/memory/repository.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "200a84bb39988ca7e7748c9a42e4096e543c465835558bc7d92f3ce3d6ac029a"
+    },
+    {
+      "id": "file:backend/app/memory/schema.py",
+      "type": "file",
+      "label": "backend/app/memory/schema.py",
+      "path": "backend/app/memory/schema.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "33cd9a33478540a4d742a1d32376dab92b4bcb4ed807432e73291387489aa193"
     },
     {
       "id": "file:backend/app/queue.py",
@@ -150,6 +220,16 @@
       "contentHash": "f690148cedeecbceb4a5b404a36d489cc9eafeb4af0187c3beb311937fbf246a"
     },
     {
+      "id": "file:backend/tests/integration/test_memory_events.py",
+      "type": "file",
+      "label": "backend/tests/integration/test_memory_events.py",
+      "path": "backend/tests/integration/test_memory_events.py",
+      "language": "python",
+      "confidence": 1,
+      "extractor": "filesystem",
+      "contentHash": "f2a6ceae22cd464d0872e1e64901facab95ccc1319e21e3c439c39b25063e141"
+    },
+    {
       "id": "file:backend/tests/unit/test_aggregator.py",
       "type": "file",
       "label": "backend/tests/unit/test_aggregator.py",
@@ -187,7 +267,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "739b5b0143bf8780df799dfa875480d66cd61bf120aa71462da999a564d6cd74"
+      "contentHash": "5646897302e531fc6b54124f783fce198fedc0f50cae9af6a0d695402da65b49"
     },
     {
       "id": "file:backend/tests/unit/test_review_graph.py",
@@ -227,7 +307,7 @@
       "language": "python",
       "confidence": 1,
       "extractor": "filesystem",
-      "contentHash": "0732f5c94a9f9446a8f936075258a825eaf7525786bedecd9dff504816cae793"
+      "contentHash": "f84be941e621ab2046536ea7d747fb05726dc8feacc7b75e7776d07d1f3864a8"
     },
     {
       "id": "runtime:javascript:crypto",

@@ -4,7 +4,14 @@ digraph genesis {
   "file:.github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs" [label=".github/modernize/.runtime/agent-hooks/guardModernizeDelegation.mjs",class="file"];
   "file:backend/app/__init__.py" [label="backend/app/__init__.py",class="file"];
   "file:backend/app/config.py" [label="backend/app/config.py",class="file"];
+  "file:backend/app/events/__init__.py" [label="backend/app/events/__init__.py",class="file"];
+  "file:backend/app/events/repository.py" [label="backend/app/events/repository.py",class="file"];
   "file:backend/app/main.py" [label="backend/app/main.py",class="file"];
+  "file:backend/app/memory/__init__.py" [label="backend/app/memory/__init__.py",class="file"];
+  "file:backend/app/memory/database.py" [label="backend/app/memory/database.py",class="file"];
+  "file:backend/app/memory/embeddings.py" [label="backend/app/memory/embeddings.py",class="file"];
+  "file:backend/app/memory/repository.py" [label="backend/app/memory/repository.py",class="file"];
+  "file:backend/app/memory/schema.py" [label="backend/app/memory/schema.py",class="file"];
   "file:backend/app/queue.py" [label="backend/app/queue.py",class="file"];
   "file:backend/app/review/__init__.py" [label="backend/app/review/__init__.py",class="file"];
   "file:backend/app/review/agents.py" [label="backend/app/review/agents.py",class="file"];
@@ -15,6 +22,7 @@ digraph genesis {
   "file:backend/app/webhooks.py" [label="backend/app/webhooks.py",class="file"];
   "file:backend/app/worker.py" [label="backend/app/worker.py",class="file"];
   "file:backend/tests/conftest.py" [label="backend/tests/conftest.py",class="file"];
+  "file:backend/tests/integration/test_memory_events.py" [label="backend/tests/integration/test_memory_events.py",class="file"];
   "file:backend/tests/unit/test_aggregator.py" [label="backend/tests/unit/test_aggregator.py",class="file"];
   "file:backend/tests/unit/test_config.py" [label="backend/tests/unit/test_config.py",class="file"];
   "file:backend/tests/unit/test_idempotency.py" [label="backend/tests/unit/test_idempotency.py",class="file"];
