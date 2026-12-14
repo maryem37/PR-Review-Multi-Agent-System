@@ -2,7 +2,7 @@
 
 An AI assistant that automatically reviews GitHub pull requests the way a senior developer would, and only bothers a human when it is really necessary.
 
-> **Status: work in progress (MVP).** The foundation, webhook intake, review workflow, and provider connectivity checks are implemented. Hybrid memory and audit persistence are in progress; the full end-to-end success criteria are not yet verified.
+> **Status: work in progress (MVP).** Only the project foundation is finished. The sections below describe what the project does once it is complete.
 
 ---
 
@@ -146,6 +146,7 @@ In the dashboard (Next.js), the person can **approve** or **reject**. Their acti
 | Agent orchestration | LangGraph | Runs the 4 agents in parallel, then the aggregator; keeps state between steps |
 | Language model (LLM) | Provider to be chosen (key in `MODEL_API_KEY`) | Agent reasoning; a light model for docs/tests, a stronger one for security |
 | Embeddings | Provider not selected yet | The application uses an injectable 256-dimensional interface; tests use a deterministic fake |
+| Embeddings | Embedding model from the chosen provider | Turns code chunks into vectors for search |
 | Database | Tiger Cloud (managed Postgres) | One database for memory, reviews and traces |
 | Vector search | pgvector, pgvectorscale (DiskANN index) | Find code that is close in meaning |
 | Keyword search | Postgres full-text (GIN index) | Find an exact function name or error code |
@@ -194,10 +195,10 @@ The project is built with the **Genesis** kit, which enforces short tasks, each 
 | # | Task | What it does | Status |
 |---|---|---|---|
 | 1 | **FOUNDATION** | FastAPI and Next.js configuration, secrets via environment variables, Railway settings, test tooling | Done |
-| 2 | **WEBHOOK** | Receive PRs, HMAC signature, idempotency, Redis/ARQ queueing, worker | Done |
-| 3 | **REVIEW** | The 4 agents in parallel, aggregation, findings format, size and language limits | Done |
-| 4 | **SERVICE-SECRETS** | Check that external services (Tiger Cloud, Redis, GitHub App, model key) are reachable, without ever displaying secrets | Done |
-| 5 | **MEMORY-AUDIT** | Hybrid RAG, `agent_events` table, costs, automatic deletion after 30 days | In progress |
+| 2 | **WEBHOOK** | Receive PRs, HMAC signature, idempotency, Redis/ARQ queueing, worker | In progress |
+| 3 | **REVIEW** | The 4 agents in parallel, aggregation, findings format, size and language limits | To do |
+| 4 | **SERVICE-SECRETS** | Check that external services (Tiger Cloud, Redis, GitHub App, model key) are reachable, without ever displaying secrets | To do |
+| 5 | **MEMORY-AUDIT** | Hybrid RAG, `agent_events` table, costs, automatic deletion after 30 days | To do |
 | 6 | **HUMAN-APPROVAL** | Approval queue and dashboard (approve / reject) | To do |
 | 7 | **GITHUB-DELIVERY** | Install the GitHub App, publish the summary and line comments, test on a real PR | To do |
 
@@ -242,6 +243,14 @@ python -m pytest backend/tests/integration/test_memory_events.py
 ```
 
 It applies the migration twice, exercises retrieval, event links, costs, append-only behavior and retention, then cleans up the schema and scheduled jobs. Do not point it at a database containing data you need to preserve. This gate has not yet been run from the current shell.
+## 14. Running the project locally (to be completed)
+
+This section will be filled in once the tasks are finished. The principle:
+
+1. Copy `.env.example` to `.env` and fill in the variables (never commit `.env`).
+2. Install the Python and frontend dependencies.
+3. Run the tests: `python -m pytest backend/tests`.
+4. Start the FastAPI API and the ARQ worker.
 
 ## 15. Repository documents
 
