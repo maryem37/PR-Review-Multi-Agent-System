@@ -7,6 +7,7 @@ from arq import create_pool
 from arq.connections import RedisSettings
 from fastapi import FastAPI
 
+from backend.app.approvals import router as approval_router
 from backend.app.config import Settings
 from backend.app.webhooks import router as webhook_router
 
@@ -25,6 +26,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 settings = Settings.from_env()
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
 app.include_router(webhook_router)
+app.include_router(approval_router)
 
 
 @app.get("/health", tags=["health"])

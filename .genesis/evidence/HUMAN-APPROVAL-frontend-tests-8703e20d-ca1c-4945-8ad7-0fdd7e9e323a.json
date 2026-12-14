@@ -1,0 +1,30 @@
+{
+  "task": "HUMAN-APPROVAL",
+  "gate": "frontend-tests",
+  "kind": "command",
+  "attempt": "8703e20d-ca1c-4945-8ad7-0fdd7e9e323a",
+  "command": "npm test --prefix frontend",
+  "started_at": "2026-12-14T10:51:38.437Z",
+  "observed_at": "2026-12-14T10:51:40.350Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "\n> test\n> node --test\n\n✔ lists approvals with the server token and no network (1.1538ms)\n✔ posts actor, decision, and required reason (0.4429ms)\n✔ refuses API calls when the server token is unset (0.4155ms)\nℹ tests 3\nℹ suites 0\nℹ pass 3\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 76.9027\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "88755692320da6255be6c91b624e9734c7368415",
+    "dirty": true
+  },
+  "source_hash": "ce0cb2491fea726f415b257fb0394e56645131f961cf8ac187e220741a393a8e",
+  "before_hash": "ce0cb2491fea726f415b257fb0394e56645131f961cf8ac187e220741a393a8e",
+  "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+  "environment": {
+    "node": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "cb97a4d8a37a917b295215f701dca587e73440dcd9bb98fd4141dc0ac7326157"
+}

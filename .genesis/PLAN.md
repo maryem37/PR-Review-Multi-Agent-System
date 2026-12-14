@@ -4,7 +4,7 @@
 
 - workflow: new-product
 - phase: build
-- plan approval: mariem at 2026-12-13T15:05:23.980Z
+- plan approval: mariem at 2026-12-13T23:23:56.560Z
 
 ## Tasks
 
@@ -42,15 +42,15 @@
 
 ### HUMAN-APPROVAL — Route low-confidence or critical reviews into an auditable approval queue with approve and reject actions
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-11, FR-12, NFR-5, AC-7, AC-8
-- scope: backend/app/approvals.py, backend/tests/unit/test_approvals.py, frontend/app/approvals/, frontend/tests/approvals/
-- gates: approval-tests: python -m pytest backend/tests/unit/test_approvals.py, independent-review: pending, frontend-tests: npm test --prefix frontend
+- scope: backend/app/approvals.py, backend/tests/unit/test_approvals.py, frontend/app/approvals/, frontend/tests/approvals/, backend/app/main.py, frontend/app/layout.jsx, backend/migrations/002_approvals.sql
+- gates: approval-tests: python -m pytest backend/tests/unit/test_approvals.py, independent-review: pass, frontend-tests: npm test --prefix frontend
 - next: Run the task pre-flight.
 
 ### GITHUB-DELIVERY — Install the GitHub App on one test repository and publish an inline review with a summary after a real pull request event
 
-- state/risk: queued / high
+- state/risk: active / high
 - requirements: FR-8, AC-1, NFR-7, AC-11
 - scope: backend/app/github_app.py, backend/app/publisher.py, backend/tests/integration/test_github_review.py, scripts/check_live_pr.py, README.md
 - gates: github-tests: python -m pytest backend/tests/integration/test_github_review.py, live-pr: python scripts/check_live_pr.py --max-seconds 300, independent-review: pending

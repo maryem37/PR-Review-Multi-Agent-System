@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-08T23:21:31.617Z",
-    "updated_at": "2026-12-13T23:04:23.243Z"
+    "updated_at": "2026-12-14T10:56:49.082Z"
   },
   "policy": {
     "ponytail": "full",
@@ -25,7 +25,7 @@
   "lifecycle": {
     "phase": "build",
     "status": "active",
-    "active_task": "HUMAN-APPROVAL",
+    "active_task": "GITHUB-DELIVERY",
     "blocker": null,
     "next_action": "Run the task pre-flight."
   },
@@ -74,14 +74,14 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-13T15:05:23.083Z",
-      "source_hash": "feb2563ddc06ae10e0a72470dde2d551d366b1951b7c9c7ee6424423476e38bc"
+      "at": "2026-12-13T23:23:54.791Z",
+      "source_hash": "d1a58e51bbb52b31c205728687a54a4e0faa6b4668eb1265773a6dfee44e9a17"
     },
     "plan_approval": {
       "human": "mariem",
-      "reason": "Revised MEMORY-AUDIT scope: add README.md only",
-      "at": "2026-12-13T15:05:23.980Z",
-      "source_hash": "feb2563ddc06ae10e0a72470dde2d551d366b1951b7c9c7ee6424423476e38bc"
+      "reason": "Revised HUMAN-APPROVAL scope: add main.py, layout.jsx, 002_approvals.sql only",
+      "at": "2026-12-13T23:23:56.560Z",
+      "source_hash": "d1a58e51bbb52b31c205728687a54a4e0faa6b4668eb1265773a6dfee44e9a17"
     }
   },
   "artifacts": [
@@ -276,6 +276,15 @@
       "source": "Genesis CLI response during maintainer-authorized MEMORY-AUDIT plan revision, 2026-12-13",
       "tags": [],
       "recorded_at": "2026-12-13T13:05:28.582Z",
+      "paths": []
+    },
+    {
+      "id": "KNOWLEDGE-e22b2b2c",
+      "title": "Genesis plan reopen blocked during HUMAN-APPROVAL pause",
+      "text": "On 2026-12-14, after pausing HUMAN-APPROVAL for a maintainer-requested scope-only plan revision, genesis plan reopen refused with: complete or reject the active task before reopening the plan. The maintainer authorized the same workaround as prior plan revisions: update only the canonical HUMAN-APPROVAL scope in .genesis/project.json, run genesis plan check, and request human approval before implementation.",
+      "source": "Genesis CLI response during maintainer-authorized HUMAN-APPROVAL plan revision, 2026-12-14",
+      "tags": [],
+      "recorded_at": "2026-12-13T23:21:19.104Z",
       "paths": []
     }
   ],
@@ -772,14 +781,17 @@
     {
       "id": "HUMAN-APPROVAL",
       "outcome": "Route low-confidence or critical reviews into an auditable approval queue with approve and reject actions",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
         "backend/app/approvals.py",
         "backend/tests/unit/test_approvals.py",
         "frontend/app/approvals/",
-        "frontend/tests/approvals/"
+        "frontend/tests/approvals/",
+        "backend/app/main.py",
+        "frontend/app/layout.jsx",
+        "backend/migrations/002_approvals.sql"
       ],
       "dependencies": [
         "REVIEW",
@@ -811,24 +823,42 @@
           "kind": "command",
           "command": "python -m pytest backend/tests/unit/test_approvals.py",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/HUMAN-APPROVAL-approval-tests-537edc46-d1a1-4a1e-a9cb-7e475da75e5d.json",
+            "hash": "ee4b5f7489e52b03236bde536f155f288e7407300f67cae43bb57e693d6e8070",
+            "source_hash": "36a45acf62b9f87e2bd01814fa7938d5ad659beb3c9381a7e1cd84a80e0ade02",
+            "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+            "observed_at": "2026-12-14T10:56:39.014Z"
+          }
         },
         {
           "id": "independent-review",
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/HUMAN-APPROVAL-independent-review-9df53d9e-9402-47cf-9d4a-7f6717687da0.json",
+            "hash": "fe8f552c1248dc4aa2c32a7d5ab6914c76e629606bde9b12516a9ad017cb1a9a",
+            "source_hash": "36a45acf62b9f87e2bd01814fa7938d5ad659beb3c9381a7e1cd84a80e0ade02",
+            "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+            "observed_at": "2026-12-14T10:56:47.443Z"
+          }
         },
         {
           "id": "frontend-tests",
           "kind": "command",
           "command": "npm test --prefix frontend",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/HUMAN-APPROVAL-frontend-tests-6c2734d7-b870-48b3-857a-cf0f83b06ad2.json",
+            "hash": "956107e2685e21a83903b158138b0498c772173c0d4463197a0f036d52bb6960",
+            "source_hash": "36a45acf62b9f87e2bd01814fa7938d5ad659beb3c9381a7e1cd84a80e0ade02",
+            "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+            "observed_at": "2026-12-14T10:56:44.056Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -837,7 +867,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:20:13.372Z",
-      "updated_at": "2026-12-09T00:20:13.373Z",
+      "updated_at": "2026-12-14T10:56:49.032Z",
       "base_manifest": {
         ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
         ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
@@ -883,7 +913,7 @@
     {
       "id": "GITHUB-DELIVERY",
       "outcome": "Install the GitHub App on one test repository and publish an inline review with a summary after a real pull request event",
-      "state": "queued",
+      "state": "active",
       "risk": "high",
       "owner": null,
       "scope": [
@@ -960,7 +990,55 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-09T00:20:13.575Z",
-      "updated_at": "2026-12-09T00:20:13.576Z"
+      "updated_at": "2026-12-09T00:20:13.576Z",
+      "base_manifest": {
+        ".env.example": "040227dc9f2fd570ad5e5a4ce82128ba8dbf30fc86cc109a9bd87152ff725634",
+        ".gitignore": "7aa2673949b300c3477eed46c1fc31a28041c32ae6f6812188f39d477c51ce35",
+        "AGENTS.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "CLAUDE.md": "c65c757c623f1f309f60b8451a7f635cff67de2ab5d80ee5db0de0d9175d62e9",
+        "README.md": "4d3f9f0abef9acd56e78138da52e04e66264d399d5059c0a899ab8e17b85f1ff",
+        "SPEC.md": "6995c8771759be88137b5a4ea0d5158c58621cf48521d61f4445da14fa8c1de7",
+        "backend/app/__init__.py": "91604ed2eeef716c42156944eb18c5108a1c2c99a3a83557929c0fa0da204887",
+        "backend/app/approvals.py": "86aeb43db28bf52b55dd4fa43a2d1f357c5aa48bbdab55f89bd424bc202da595",
+        "backend/app/config.py": "1c354d72729cbd31180a028926a26649f15fe1ab6a0b045f48129963e00de9f5",
+        "backend/app/events/__init__.py": "3b9d09886c7a35b8e13b1966305f63131a197d2d9a6f7856a384eeb105cdea22",
+        "backend/app/events/repository.py": "cb1f277e3e4bd99e96eab85fb60b083b440e87eb1ebaff3bfa4f3d23ce778b11",
+        "backend/app/main.py": "dbf75907c51ac2264b961bc4f36939f1b5bfeaf1d03366497b4f4bb80b0bcec4",
+        "backend/app/memory/__init__.py": "d703d1462435abbaa11f8b536af6d6f5c4f97dd1b44734ba00fc8fb913c11300",
+        "backend/app/memory/database.py": "d915899fa64ad0918f549476244144fe962ff84529e6b439d83394a6107f3d5e",
+        "backend/app/memory/embeddings.py": "18dbd8006828ab166ab8cde6768d6fa7e80595f32e7ce296d426c5c032e0357e",
+        "backend/app/memory/repository.py": "66d64caeeddf22d4d73d1f79eb51b060c0a1735252799a3194eb758d819ce2fc",
+        "backend/app/memory/schema.py": "6362abd575814a3760883c1bfdb64c48fc0fb78acfaf12c2cd290d45d92a784c",
+        "backend/app/queue.py": "53ebef6ec2d6da082cff48c242a33fcb9fb63270a5776130b63e568a588dc5ff",
+        "backend/app/review/__init__.py": "998e417a0208efa93cf3f4d0f6bdbc75d1e60683a46d3a66c053e8d21c17a9d5",
+        "backend/app/review/agents.py": "86e87317d81ea075065552730f66986628534363fd8afdf82e7440747c4894ab",
+        "backend/app/review/aggregator.py": "ac996299e32fa9bf8514e1cda442a4486ebb3f966c68eeb0cdbeb1344747d6d5",
+        "backend/app/review/diffs.py": "436d518acdd42b12e99d6dabe8917287423429388e9a1442063dc87270f9fa6d",
+        "backend/app/review/graph.py": "a8f703ccbf0e7fed30a56eaab7bc4e6e9e684733e7184cad6e8a5297d2052bf4",
+        "backend/app/review/models.py": "d3aa4ec06dc64205636b82cf505ff3fe73a98c60592cc1946f2d5c5f11efc571",
+        "backend/app/webhooks.py": "259bc1a80158f5f51c1377dbc1a0c7cea191d973f226c4522ad417d4424fdd9a",
+        "backend/app/worker.py": "18952c6ce727c50b9021215d2ffdc1122c104b89f2e611155d54e348960db0cc",
+        "backend/migrations/001_memory_audit.sql": "91c9c575240c53687f2b96b8154c901e4dab93ba12cd977a97598bc54dbb5624",
+        "backend/migrations/002_approvals.sql": "699cd76768548f336f80c22f8c75b31902c87657f02282bae549a22b42e7b01f",
+        "backend/tests/conftest.py": "3d8138f357975841466071711d1dcee701abcdbe2ed768199c01b4f7c1d36495",
+        "backend/tests/integration/test_memory_events.py": "cc14c5782f09a85b50daf075270703f8788c89ce247a3589bca4530bad07a1c9",
+        "backend/tests/unit/test_aggregator.py": "355e430f3eb8744ce91bb0a33df2af223997d0d6dd1c3bf8a1929cc84169095d",
+        "backend/tests/unit/test_approvals.py": "69413d09353f01870d6eff6f30fddfcc5cdfb6ffb5edb26f9867bfd73587c8b7",
+        "backend/tests/unit/test_config.py": "8d5b6f6e8c011462523411e0eaa0de604199bbdd0b149719c562d4a82dcc8e0a",
+        "backend/tests/unit/test_idempotency.py": "af2f52d611b4b093d5f003d8e10d391f591bec05896544d9779c5a1d1a1a6244",
+        "backend/tests/unit/test_provider_secrets.py": "168658004721d1c30c1cc8968b8d8da77dcb00dfae83a92c5e2708d0f8d775ee",
+        "backend/tests/unit/test_review_graph.py": "15d62714b6862bf3dca947b6750bf36e261afbd9b10a152db12c84c5565575b9",
+        "backend/tests/unit/test_severity.py": "15ccc7806a89c5e97b0b2af03e1ed67085b4b3fb29be97f9636bc68ed11ef17c",
+        "backend/tests/unit/test_webhooks.py": "7f4a49293bdf0c2d4e320f56b9fdd8cdbaf1a68afaed5977572b97f3454b809e",
+        "frontend/app/approvals/api.mjs": "52d2d56c74796c3596328f65b1cb64e67935d63c96e12b635f70eb97c6dd2900",
+        "frontend/app/approvals/page.jsx": "c4e1eeb6b2f263790efadc3478c4302d76520edd2f8ab2d149ab077316ffb0f0",
+        "frontend/app/layout.jsx": "09643e379a1444c258a7a30e11b13c553f50c4c9859d52e9b58f5c0abe3c454e",
+        "frontend/package.json": "c2b87ca3aba64e3fc9fba4f71fbe1b7742375d6dcc4d9a05fd7d777c8cdb28dd",
+        "frontend/tests/approvals/api.test.mjs": "8c45feee325695a2edeb71bbde4e76e780033248751d999400f23322e3976e18",
+        "pyproject.toml": "306515f2247641d494df2770988b85d9a8259748e9bfb7472c9bf4b0912c599b",
+        "railway.toml": "9555d987110704ba0279ebb4bbe7d59d7f87c5de080ad501a8197e77c69b0259",
+        "scripts/check_provider_secrets.py": "e3e71b7e9847d6403563614d2a6c2d5bb09bb8a6a5551d5ec2e150f8908621ba"
+      }
     },
     {
       "id": "SERVICE-SECRETS",
@@ -1366,6 +1444,33 @@
       "task": "MEMORY-AUDIT",
       "human": "mariem",
       "reason": "Diff examiné : trigger TRUNCATE, tests dans le périmètre, périmètre élargi à README.md, tests Tiger réels passés, aucun secret",
+      "revision": null
+    },
+    {
+      "id": "345bc90a-b47c-42fc-82e0-40108d69f3ad",
+      "at": "2026-12-13T23:20:59.436Z",
+      "action": "pause",
+      "task": "HUMAN-APPROVAL",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "595eaa0e-96c1-40e1-9b31-ddde003194ee",
+      "at": "2026-12-13T23:23:58.306Z",
+      "action": "resume",
+      "task": "HUMAN-APPROVAL",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "9df53d9e-9402-47cf-9d4a-7f6717687da0",
+      "at": "2026-12-14T10:56:47.443Z",
+      "action": "approve",
+      "task": "HUMAN-APPROVAL",
+      "human": "mariem",
+      "reason": "Diff examiné : seuil fixe, jeton compare_digest côté serveur, décision unique avec motif, migration sans écriture sur agent_events, tests passés, aucun secret",
       "revision": null
     }
   ],
@@ -2641,6 +2746,102 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-13T23:03:42.170Z"
+    },
+    {
+      "id": "a3545cc7-477d-4dc3-be89-b69fcc701bf2",
+      "task": "HUMAN-APPROVAL",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_approvals.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 2612,
+      "child_pid": 15916,
+      "started_at": "2026-12-14T10:51:28.241Z",
+      "status": "passed",
+      "before_hash": "ce0cb2491fea726f415b257fb0394e56645131f961cf8ac187e220741a393a8e",
+      "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T10:51:37.141Z"
+    },
+    {
+      "id": "8703e20d-ca1c-4945-8ad7-0fdd7e9e323a",
+      "task": "HUMAN-APPROVAL",
+      "kind": "gate",
+      "command": "npm test --prefix frontend",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 2612,
+      "child_pid": 16692,
+      "started_at": "2026-12-14T10:51:38.437Z",
+      "status": "passed",
+      "before_hash": "ce0cb2491fea726f415b257fb0394e56645131f961cf8ac187e220741a393a8e",
+      "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T10:51:40.350Z"
+    },
+    {
+      "id": "537edc46-d1a1-4a1e-a9cb-7e475da75e5d",
+      "task": "HUMAN-APPROVAL",
+      "kind": "gate",
+      "command": "python -m pytest backend/tests/unit/test_approvals.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 9424,
+      "child_pid": 24808,
+      "started_at": "2026-12-14T10:56:32.841Z",
+      "status": "passed",
+      "before_hash": "36a45acf62b9f87e2bd01814fa7938d5ad659beb3c9381a7e1cd84a80e0ade02",
+      "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T10:56:39.014Z"
+    },
+    {
+      "id": "6c2734d7-b870-48b3-857a-cf0f83b06ad2",
+      "task": "HUMAN-APPROVAL",
+      "kind": "gate",
+      "command": "npm test --prefix frontend",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 9424,
+      "child_pid": 23208,
+      "started_at": "2026-12-14T10:56:42.083Z",
+      "status": "passed",
+      "before_hash": "36a45acf62b9f87e2bd01814fa7938d5ad659beb3c9381a7e1cd84a80e0ade02",
+      "config_hash": "2638fc43edf8bfc8e875841c3ab2d943accec6b8702aed47e66c205eae1cc504",
+      "environment": {
+        "node": "v24.18.0",
+        "platform": "win32",
+        "arch": "x64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T10:56:44.056Z"
     }
   ],
   "authorizations": [
@@ -2701,13 +2902,13 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-13T22:59:40.830Z",
+    "at": "2026-12-13T23:22:17.385Z",
     "revision": {
-      "commit": "0fc7912b407ed997657d31121ce89f4c42b7aac6",
+      "commit": "88755692320da6255be6c91b624e9734c7368415",
       "dirty": true,
-      "source_hash": "3c8b41c8c4491cc3b4d780d9b6533aadf28b0241e851aa55a2cf6e91fb2ae1a5"
+      "source_hash": "16f90a365035f63445eecaf820b0d893e4f15520064da74a0d6514f498f5c58f"
     },
-    "active_task": "MEMORY-AUDIT",
+    "active_task": "HUMAN-APPROVAL",
     "next_action": "Run the task pre-flight."
   },
   "legacy": null
